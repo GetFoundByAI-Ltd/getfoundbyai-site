@@ -303,9 +303,12 @@ const sheet = [
       .pcard .save b{color:var(--teal)}
       .pcard .btn{width:100%;justify-content:center}
       .replaces h3{font-size:1.5rem;margin-bottom:6px}
-      .replaces>p{color:var(--muted);margin-bottom:22px}
-      .bill{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-      .bill span{font-weight:600;text-decoration:line-through;text-decoration-color:rgba(10,30,35,.35);text-decoration-thickness:2px}
+      .replaces>p{color:var(--muted);margin-bottom:10px}
+      .bill{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+      .bill.sum{border-bottom:0;padding-top:18px}
+      .bill.sum span{font:700 1.08rem/1.2 var(--display)}
+      .bill.sum b{color:var(--text);font-size:1.2rem;text-decoration:line-through;text-decoration-color:rgba(10,30,35,.4);text-decoration-thickness:2px}
+      .bill span{font-weight:600}
       .bill b{font:700 1.05rem/1 var(--display);color:var(--muted);white-space:nowrap}
       .bill.one{border:0;margin-top:8px;background:var(--mint);border-radius:16px;padding:18px 20px}
       .bill.one span{text-decoration:none;font:700 1.12rem/1.2 var(--display)}
@@ -622,12 +625,17 @@ const sheet = [
           </div>
           <div class="replaces rv d1">
             <span class="eyebrow">One site, one bill</span>
-            <h2 style="margin-bottom:22px">It replaces three bills you already pay.</h2>
-            <div class="bill"><span>Website hosting</span><b>$25 to $100</b></div>
-            <div class="bill"><span>Maintenance and "the website guy"</span><b>up to $200</b></div>
-            <div class="bill"><span>An SEO retainer</span><b>$500 to $1,500</b></div>
-            <div class="bill one"><span>Get Found by AI, everything included</span><b>$199</b></div>
-            <p class="fine">Monthly figures from published New Zealand host and agency pricing, December 2026. All prices exclude GST.</p>
+            <h2 style="margin-bottom:14px">Bought separately, this is six invoices.</h2>
+            <p>Here is what each part costs on its own in New Zealand today.</p>
+            <div class="bill"><span>A new website, built</span><b>$1,500 to $4,000 once</b></div>
+            <div class="bill"><span>Hosting</span><b>$25 to $100 a month</b></div>
+            <div class="bill"><span>Updates and maintenance</span><b>up to $200 a month</b></div>
+            <div class="bill"><span>SEO</span><b>$500 to $1,500 a month</b></div>
+            <div class="bill"><span>GEO, the AI search work</span><b>$249 to $600 a month</b></div>
+            <div class="bill"><span>Monthly AI tracking and report</span><b>$50 to $600 a month</b></div>
+            <div class="bill sum"><span>Bought separately</span><b>$824 to $3,000 a month</b></div>
+            <div class="bill one"><span>Get Found by AI, everything included</span><b>$199 a month</b></div>
+            <p class="fine">Paying for none of it today? Then for $199 you get all of it. Figures from published New Zealand host and agency pricing, December 2026. The build is $490 with us. All prices exclude GST.</p>
           </div>
         </div>
       </section>
