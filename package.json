@@ -1,0 +1,8 @@
+{
+  "name": "getfoundbyai-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": { "@astrojs/sitemap": "^3.2.1", "astro": "^5.2.0" }
+}

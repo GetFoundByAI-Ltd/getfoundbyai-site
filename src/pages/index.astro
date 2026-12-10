@@ -1,0 +1,226 @@
+---
+const title = "Get Found by AI | Your website, found on Google and when people ask AI";
+const description = "Get Found by AI builds and hosts websites for Nelson and Tasman businesses so that when a customer asks Google or ChatGPT who to call, you are the answer. $490 to set up, then $199 a month plus GST.";
+const phone = "021 000 0000";
+const phoneHref = "+6421000000";
+const email = "mike@getfoundbyai.co.nz";
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://getfoundbyai.co.nz/#business",
+      name: "Get Found by AI",
+      description,
+      url: "https://getfoundbyai.co.nz/",
+      email,
+      telephone: phoneHref,
+      address: { "@type": "PostalAddress", addressLocality: "Nelson", addressRegion: "Nelson", addressCountry: "NZ" },
+      areaServed: [{ "@type": "City", name: "Nelson" }, { "@type": "City", name: "Richmond" }, { "@type": "AdministrativeArea", name: "Tasman" }, { "@type": "Country", name: "New Zealand" }],
+      founder: { "@type": "Person", name: "Mike Harvey" },
+      knowsAbout: ["AI search", "Generative Engine Optimisation", "Local SEO", "Website hosting", "Google Business Profile"],
+      makesOffer: {
+        "@type": "Offer",
+        name: "Website, hosting and AI search visibility",
+        price: "199",
+        priceCurrency: "NZD",
+        priceSpecification: { "@type": "UnitPriceSpecification", price: "199", priceCurrency: "NZD", unitText: "month", valueAddedTaxIncluded: false },
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        { "@type": "Question", name: "What is AI search?", acceptedAnswer: { "@type": "Answer", text: "AI search is when someone asks a question in ChatGPT, Google AI Mode, Gemini, Perplexity or Copilot and gets one answer instead of a list of links. Get Found by AI builds your website so those engines have the facts to name you." } },
+        { "@type": "Question", name: "Is SEO included?", acceptedAnswer: { "@type": "Answer", text: "Yes. The work that gets you found in AI answers is the same work that gets you found on Google: a fast site, clear business details, pages that answer real questions, reviews and matching listings. Google says AI Overviews and AI Mode use the same index and ranking systems as classic search." } },
+        { "@type": "Question", name: "What does it cost?", acceptedAnswer: { "@type": "Answer", text: "$490 plus GST to set up, then $199 plus GST a month on a 12-month term, hosting included. Pay the year in advance for $1,990 and save $398." } },
+        { "@type": "Question", name: "Do I keep my domain?", acceptedAnswer: { "@type": "Answer", text: "Yes. Your domain stays in your name at your registrar. We point it at the new site. If you leave, you take your site and your domain with you." } },
+      ],
+    },
+  ],
+});
+---
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://getfoundbyai.co.nz/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://getfoundbyai.co.nz/" />
+    <meta property="og:locale" content="en_NZ" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={jsonLd} />
+    <style>
+      :root{--fg:#111;--muted:#5b5b5b;--line:#e6e6e6;--soft:#f6f6f4;--ink:#111;--paper:#fff}
+      *{box-sizing:border-box}
+      body{margin:0;font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--paper)}
+      .wrap{max-width:900px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+      h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
+      h1{font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800}
+      h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;margin-top:0}
+      h3{font-size:1.15rem;margin-top:0}
+      p{margin:0 0 1em;max-width:66ch}
+      a{color:inherit}
+      header{padding:22px 0;border-bottom:1px solid var(--line)}
+      header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+      .brand{font-weight:800;text-decoration:none;font-size:1.15rem}
+      .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px}
+      .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+      .hero{padding:72px 0 56px}
+      .hero .catch{font-size:clamp(1.15rem,2.4vw,1.45rem);color:var(--fg);max-width:60ch;margin:22px 0 10px}
+      .hero .catch strong{font-weight:800}
+      .hero .price{color:var(--muted);font-size:1.05rem}
+      .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+      section{padding:56px 0;border-top:1px solid var(--line)}
+      section.soft{background:var(--soft)}
+      .nums{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:24px 0 8px}
+      .num{border:1px solid var(--line);background:#fff;border-radius:14px;padding:20px;min-width:0}
+      .num b{display:block;font-size:2.4rem;font-weight:800;line-height:1;margin-bottom:8px}
+      .num span{color:var(--muted);font-size:.95rem}
+      .steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px}
+      .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+      .step i{display:inline-block;font-style:normal;font-weight:800;background:var(--ink);color:#fff;width:30px;height:30px;border-radius:50%;text-align:center;line-height:30px;margin-bottom:10px}
+      table{border-collapse:collapse;width:100%;font-size:1rem;margin:14px 0}
+      th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+      th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+      td.n,th.n{text-align:right;white-space:nowrap}
+      .tbl{overflow-x:auto}
+      .pricebox{border:2px solid var(--ink);border-radius:18px;padding:28px;margin:22px 0;background:#fff}
+      .pricebox .big{font-size:clamp(2rem,5vw,3rem);font-weight:800;line-height:1;margin:6px 0}
+      .pricebox .sub{color:var(--muted)}
+      ul{padding-left:22px;margin:0 0 1em}
+      li{margin:6px 0}
+      .two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+      .muted{color:var(--muted)}
+      .quote{font-size:1.25rem;font-weight:600;border-left:4px solid var(--ink);padding:6px 18px;margin:18px 0;max-width:60ch}
+      footer{padding:36px 0;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+      .small{font-size:.9rem;color:var(--muted)}
+      @media (max-width:640px){.hero{padding:48px 0 40px}section{padding:44px 0}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="/">Get Found by AI</a>
+        <nav style="display:flex;gap:16px;flex-wrap:wrap;font-size:.95rem">
+          <a href="#how">How it works</a><a href="#price">Price</a><a href="#nelson">Nelson</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" style="border-top:0">
+        <div class="wrap">
+          <h1>Your website, found on Google and when people ask AI.</h1>
+          <p class="catch">Your SEO was built for a world where people typed three words and clicked a blue link. Now they ask a question and get one answer. <strong>We build your site so you are that answer, on Google and in AI.</strong></p>
+          <p class="price">One site, one bill. $490 to set up, then $199 a month plus GST, hosting included.</p>
+          <div class="cta">
+            <a class="btn" href="#contact">Talk to Mike</a>
+            <a class="btn ghost" href="#how">How it works</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="soft">
+        <div class="wrap">
+          <h2>What changed</h2>
+          <p>People used to Google a plumber and ring the first one. Now they ask the question and the engine picks for them. Being picked is the new being found, and it works like a referral: the engine recommends the businesses it knows the most about.</p>
+          <div class="nums">
+            <div class="num"><b>45%</b><span>of consumers used an AI tool for a local business recommendation this year, up from 6% the year before. BrightLocal, 2026.</span></div>
+            <div class="num"><b>68%</b><span>of Google searches now end without a click on any website. SparkToro, June 2026.</span></div>
+            <div class="num"><b>0 of 16</b><span>results for "best plumber in Nelson" were a plumber's own website. All sixteen were directory listings. Our test, December 2026.</span></div>
+          </div>
+          <p class="small">Sources on request. Google still carries most searches, and the same work gets you found in both places.</p>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="wrap">
+          <h2>How it works</h2>
+          <div class="steps">
+            <div class="step"><i>1</i><h3>We read your current site</h3><p>Send us your web address. We read every page, your Google listing and your directory listings, and note what AI engines say about you today.</p></div>
+            <div class="step"><i>2</i><h3>We agree what you are known for</h3><p>One sentence, in your words, backed by facts: your licence, your years, your reviews, your specialty. That sentence is what we build the site around.</p></div>
+            <div class="step"><i>3</i><h3>We build and host the new site</h3><p>Fast, clear, and written the way customers ask questions. Your business details are stated the same way everywhere an engine looks.</p></div>
+            <div class="step"><i>4</i><h3>You see who AI recommends, every month</h3><p>We ask the engines twenty questions your customers ask, every week, and send you a one-page sheet of who got named.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="soft" id="price">
+        <div class="wrap">
+          <h2>The price</h2>
+          <div class="pricebox">
+            <div class="sub">To set up</div>
+            <div class="big">$490</div>
+            <div class="sub">then</div>
+            <div class="big">$199 <span style="font-size:1.1rem;font-weight:600">a month</span></div>
+            <div class="sub">plus GST, 12-month term, hosting included. Pay the year in advance for $1,990 and save $398.</div>
+          </div>
+          <h3>What is included</h3>
+          <ul>
+            <li>Your website rebuilt and hosted, on your own domain, which stays in your name.</li>
+            <li>Your Google Business Profile and your directory listings brought into line with the site.</li>
+            <li>Pages that answer the questions your customers ask, with your prices where you want them shown.</li>
+            <li>One new question page every month, from a real job.</li>
+            <li>The monthly sheet: who AI recommends when someone asks, and how that changed.</li>
+            <li>SEO is included. It is the same work.</li>
+          </ul>
+          <h3>What it replaces</h3>
+          <div class="tbl"><table>
+            <tr><th>Bill you have today</th><th class="n">Typical, a month</th></tr>
+            <tr><td>Website hosting</td><td class="n">$25 to $100</td></tr>
+            <tr><td>Website maintenance, updates, "the website guy"</td><td class="n">$0 to $200</td></tr>
+            <tr><td>SEO retainer, if you have one</td><td class="n">$500 to $1,500</td></tr>
+          </table></div>
+          <p class="small">Prices from published New Zealand agency and host pricing, December 2026.</p>
+        </div>
+      </section>
+
+      <section id="nelson">
+        <div class="wrap">
+          <h2>Built in Nelson, for Nelson first</h2>
+          <p>We asked the search index that ChatGPT uses for "best plumber in Nelson New Zealand". Every one of the sixteen results was a Builderscrack page. Not one plumber's own website appeared. The same was true for builders in Richmond. The directories own the question, and the tradies rent space in them.</p>
+          <p class="quote">The businesses that get their site and their facts in order now will be the ones the engines already know when everyone else catches up.</p>
+          <p>Get Found by AI is run by Mike Harvey, who built Yelsa, the New Zealand property platform, and spent two years learning what AI engines read and repeat. We start with Nelson, Richmond and Tasman trades and professional services.</p>
+        </div>
+      </section>
+
+      <section class="soft">
+        <div class="wrap two">
+          <div>
+            <h3>What we promise</h3>
+            <ul>
+              <li>A new site live within a week of receiving your details.</li>
+              <li>Your business facts stated the same way on your site, Google and your listings.</li>
+              <li>A written record every month of what the engines said.</li>
+              <li>You own your domain and your content. Leave any time after the term, and take them with you.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What nobody can promise</h3>
+            <p>No one controls what ChatGPT, Google or any AI engine says, and answers change from one day to the next. We do not promise a position, a mention or a number of calls. We do the work that the evidence says gets businesses named, and we show you the results as they are.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="wrap">
+          <h2>Talk to Mike</h2>
+          <p>Send your web address and we will tell you what the engines say about you today, free, within two working days.</p>
+          <p style="font-size:1.25rem"><a href={`mailto:${email}`}>{email}</a><br /><a href={`tel:${phoneHref}`}>{phone}</a></p>
+          <p class="small">Nelson, New Zealand.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        Get Found by AI · Nelson, New Zealand · <a href={`mailto:${email}`}>{email}</a><br />
+        <span class="small">Prices exclude GST. Setup $490. $199 a month on a 12-month term. Year in advance $1,990.</span>
+      </div>
+    </footer>
+  </body>
+</html>

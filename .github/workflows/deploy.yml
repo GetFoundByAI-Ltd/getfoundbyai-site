@@ -1,0 +1,91 @@
+# Builds the static site on every push to main and deploys it.
+#
+# Preview: GitHub Pages at https://<org>.github.io/<repo>/ (no secrets needed).
+# Live:    Cloudflare Pages when CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+#          exist as repository secrets and the repo variable CF_PROJECT is set.
+#
+# The client's real domain is attached to the Cloudflare Pages project; the
+# repo variable SITE_URL (for example https://sampleplumbing.co.nz) is baked
+# into canonical links, the sitemap and the schema.
+
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      cloudflare: ${{ steps.mode.outputs.cloudflare }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - id: mode
+        run: |
+          if [ -n "${{ secrets.CLOUDFLARE_API_TOKEN }}" ] && [ -n "${{ vars.CF_PROJECT }}" ]; then
+            echo "cloudflare=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "cloudflare=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build for the live domain
+        if: steps.mode.outputs.cloudflare == 'true'
+        run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - name: Build for the GitHub Pages preview
+        if: steps.mode.outputs.cloudflare != 'true'
+        run: npm run build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          BASE_PATH: /${{ github.event.repository.name }}
+      - run: echo "build $GITHUB_SHA" > dist/build.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.mode.outputs.cloudflare != 'true'
+        with:
+          path: dist
+
+  pages:
+    needs: build
+    if: needs.build.outputs.cloudflare != 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  cloudflare:
+    needs: build
+    if: needs.build.outputs.cloudflare == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_PROJECT }} --branch=main
