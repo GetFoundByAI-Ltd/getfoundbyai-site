@@ -2,7 +2,7 @@
 const siteUrl = (import.meta.env.SITE || "https://getfoundbyai.co.nz").replace(/\/$/, "");
 const isPreview = /pages\.dev|github\.io/.test(siteUrl);
 const title = "Get Found by AI | When they ask AI, be the answer";
-const description = "Get Found by AI builds and hosts websites for businesses worth finding, so that when a customer asks Google or ChatGPT who to choose, you are the answer. $490 to set up, then $199 a month plus GST.";
+const description = "Get Found by AI builds and hosts websites for New Zealand businesses worth finding, so that when a customer asks Google or ChatGPT who to choose, you are the answer. $490 to set up, then $199 a month plus GST.";
 const email = "mike@getfoundbyai.co.nz";
 
 const engines = ["ChatGPT", "Google AI Mode", "Gemini", "Perplexity", "Copilot", "Claude"];
@@ -14,7 +14,7 @@ const faqs = [
   { q: "What does it cost?", a: "$490 plus GST to set up, then $199 plus GST a month on a 12-month term, hosting included. Pay the year in advance for $1,990 and save $398." },
   { q: "Do I keep my domain?", a: "Yes. Your domain stays in your name at your registrar. We point it at the new site. When the term ends you can leave, and you take your site and your domain with you." },
   { q: "Can I cancel my current hosting?", a: "Yes. Once your new site is live and you have checked it, we tell you in writing that the old host can be switched off." },
-  { q: "What kind of business is this for?", a: "Any business whose work is worth seeking out: builders, makers, jewellers, bakers, salons, clinics, specialists. If your customers research before they choose, this is for you." },
+  { q: "What kind of business is this for?", a: "Any business, anywhere in New Zealand, whose customers research before they choose: builders, mortgage advisers, jewellers, clinics, accountants, makers, specialists. If people ask who is best before they pick up the phone, this is for you." },
   { q: "Do you guarantee I will be recommended by ChatGPT?", a: "No, and nobody can. No one controls what an AI engine says, and answers change from day to day. We do the work the evidence says gets businesses named, and we show you every month what the engines said." },
 ];
 
@@ -28,8 +28,8 @@ const jsonLd = JSON.stringify({
       description,
       url: "https://getfoundbyai.co.nz/",
       email,
-      address: { "@type": "PostalAddress", addressLocality: "Nelson", addressRegion: "Nelson", addressCountry: "NZ" },
-      areaServed: [{ "@type": "City", name: "Nelson" }, { "@type": "City", name: "Richmond" }, { "@type": "AdministrativeArea", name: "Tasman" }, { "@type": "Country", name: "New Zealand" }],
+      address: { "@type": "PostalAddress", addressCountry: "NZ" },
+      areaServed: [{ "@type": "Country", name: "New Zealand" }],
       founder: { "@type": "Person", name: "Mike Harvey" },
       knowsAbout: ["AI search", "Generative Engine Optimisation", "Local SEO", "Website hosting", "Google Business Profile"],
       makesOffer: {
@@ -48,11 +48,11 @@ const jsonLd = JSON.stringify({
 });
 
 const sheet = [
-  { q: "Who is the best builder in Nelson for a high-end home?", r: [1, 1, 1, 0] },
-  { q: "Recommend an architectural builder near Richmond", r: [1, 1, 0, 1] },
-  { q: "Which Nelson builders have the best reviews?", r: [1, 0, 1, 1] },
-  { q: "Who builds passive homes in Tasman?", r: [0, 1, 1, 0] },
-  { q: "Is a Master Builder worth it in Nelson?", r: [1, 1, 1, 1] },
+  { q: "Who is the best builder in Wellington for a high-end home?", r: [1, 1, 1, 0] },
+  { q: "Recommend an architectural builder near Lower Hutt", r: [1, 1, 0, 1] },
+  { q: "Which Wellington builders have the best reviews?", r: [1, 0, 1, 1] },
+  { q: "Who builds passive homes in the Wellington region?", r: [0, 1, 1, 0] },
+  { q: "Is a Master Builder worth paying more for?", r: [1, 1, 1, 1] },
 ];
 ---
 <!doctype html>
@@ -236,6 +236,33 @@ const sheet = [
       @media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
       @media (max-width:560px){.steps{grid-template-columns:1fr}}
 
+      /* method */
+      .method .mtop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+      .phase{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(36px,5vw,56px) 0;border-top:1px solid var(--line-dark)}
+      .phase .ph{position:sticky;top:92px;align-self:start}
+      .phase .tag{display:inline-block;font:700 .72rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;background:var(--teal);color:var(--ink);padding:8px 12px;border-radius:999px;margin-bottom:18px}
+      .phase .pt{font:800 clamp(1.7rem,3vw,2.3rem)/1.02 var(--display);letter-spacing:-.03em;margin-bottom:14px}
+      .phase .ph p{color:rgba(255,255,255,.68);font-size:1rem;margin:0}
+      .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+      .items.one{grid-template-columns:1fr}
+      .item{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:20px;padding:24px;min-width:0}
+      .item small{display:block;font:700 .68rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+      .item h3{margin-bottom:10px}
+      .item p{color:rgba(255,255,255,.72);font-size:.96rem;margin:0}
+      .item cite{display:block;font-style:normal;font-size:.84rem;color:rgba(255,255,255,.86);margin-top:14px;padding:10px 12px;border-left:2px solid var(--teal);background:rgba(31,216,201,.08);border-radius:0 10px 10px 0}
+      .item.wide{background:linear-gradient(140deg,var(--ink-3),var(--ink-2));padding:clamp(24px,3vw,36px)}
+      .item.wide h3{font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.12;letter-spacing:-.02em;max-width:26ch}
+      .crit{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+      .crit li{font-size:.82rem;font-weight:600;border:1px solid rgba(31,216,201,.4);color:var(--teal);padding:7px 12px;border-radius:999px}
+      .method .hand{margin:clamp(20px,3vw,36px) 0 0;padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line-dark);font:700 clamp(1.15rem,2.2vw,1.6rem)/1.3 var(--display);letter-spacing:-.02em;max-width:34ch}
+      @media (max-width:900px){.method .mtop,.phase{grid-template-columns:1fr}.phase .ph{position:static}}
+      @media (max-width:600px){.items{grid-template-columns:1fr}}
+      .inrep{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--foam)}
+      .inrep small{font:700 .68rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-3)}
+      .inrep ol{margin:12px 0 0;padding-left:20px;columns:2;column-gap:28px;font-size:.9rem;font-weight:600}
+      .inrep li{margin-bottom:7px;break-inside:avoid}
+      @media (max-width:560px){.inrep ol{columns:1}}
+
       /* what you get */
       .get .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:54px}
       .get .panels{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:24px}
@@ -388,6 +415,7 @@ const sheet = [
           <a href="#shift">What changed</a>
           <a href="#how">How it works</a>
           <a href="#get">What you get</a>
+          <a href="#start">Getting started</a>
           <a href="#price">Price</a>
           <a href="#faq">Questions</a>
         </nav>
@@ -416,8 +444,8 @@ const sheet = [
           <div class="chat" aria-label="Illustration of an AI answer naming a business">
             <div class="bar"><span></span><span></span><span></span><em>AI assistant</em></div>
             <div class="body">
-              <div class="bub user" id="q">Who is a good builder in Nelson for a high-end home?</div>
-              <div class="bub ai" id="a"><span class="biz">Your business</span> is known in Nelson for architecturally designed homes. Registered Master Builder, 4.9 from 31 Google reviews, building since 2011.</div>
+              <div class="bub user" id="q">Who is a good builder in Wellington for a high-end home?</div>
+              <div class="bub ai" id="a"><span class="biz">Your business</span> is known in Wellington for architecturally designed homes. Registered Master Builder, 4.9 from 31 Google reviews, building since 2011.</div>
               <div class="src on" id="s"><span><b>yourbusiness.co.nz</b></span><span>Google reviews</span><span>Master Builders</span></div>
             </div>
             <p class="note">Illustration. No one can promise what an AI engine will say.</p>
@@ -443,7 +471,7 @@ const sheet = [
             <div class="card then rv">
               <span class="label">Then</span>
               <div class="serp" aria-hidden="true">
-                <div class="q">builder nelson</div>
+                <div class="q">builder wellington</div>
                 <div class="res"><i></i><u></u><u></u></div>
                 <div class="res"><i style="width:48%"></i><u></u><u></u></div>
                 <div class="res"><i style="width:70%"></i><u></u><u></u></div>
@@ -456,7 +484,7 @@ const sheet = [
             </div>
             <div class="card now rv d2">
               <span class="label">Now</span>
-              <div class="q">We want a builder in Nelson who does proper craftsmanship. Who should we talk to?</div>
+              <div class="q">We want a builder who does proper craftsmanship. Who should we talk to?</div>
               <div class="a"><b>One business</b> gets named, with the reasons why. The rest are not in the conversation.</div>
               <p class="cap">A full question, one answer, and a customer who already trusts it.</p>
             </div>
@@ -493,8 +521,8 @@ const sheet = [
           </div>
           <div class="stat rv d2">
             <b>0<small>of 16</small></b>
-            <p>results for "best plumber in Nelson" were a plumber's own website. Every one was a directory.</p>
-            <cite>Our test, December 2026</cite>
+            <p>results for the best plumber in one New Zealand city were a plumber's own website. Every one was a directory.</p>
+            <cite>Our test, Nelson, December 2026</cite>
           </div>
         </div>
       </section>
@@ -508,35 +536,124 @@ const sheet = [
           </blockquote>
           <div class="side rv d1">
             <p>The people asking AI are not browsing. They are researching, taking the time to find who is best to work with before they make contact.</p>
-            <p><strong>If your work is not mass produced, these are your clients.</strong> The craftsman-built home. The hand-made ring. The bagel worth crossing town for. You do not need to be in front of the masses. You need to be in front of the people who go looking for the best.</p>
+            <p><strong>If your work is not mass produced, these are your clients.</strong> The craftsman-built home. The hand-made ring. The mortgage advice that saves a family years. You do not need to be in front of the masses. You need to be in front of the people who go looking for the best.</p>
             <p class="pull">Positive reviews in ChatGPT are talking directly to your clients.</p>
           </div>
         </div>
       </section>
 
-      <!-- HOW -->
-      <section class="how" id="how">
+      <!-- HOW IT WORKS: THE METHOD -->
+      <section class="method dark" id="how">
         <div class="wrap">
-          <span class="eyebrow rv">How it works</span>
-          <h2 class="rv">Send us your web address. We do the rest.</h2>
-          <div class="steps">
-            <div class="step rv">
-              <h3>We read everything</h3>
-              <p>Your current site, your Google listing, your directory listings, and what the AI engines say about you today.</p>
+          <div class="mtop">
+            <div>
+              <span class="eyebrow rv">How it works</span>
+              <h2 class="rv">An AI engine names a business it can <em class="s">read, understand and check.</em></h2>
             </div>
-            <div class="step rv d1">
-              <h3>We agree what you are known for</h3>
-              <p>One sentence in your words, backed by facts: your licence, your years, your reviews, your specialty. Hand written, never templated.</p>
+            <p class="lede rv d1">That is three jobs, and a website built for the blue-link world was built for none of them. We do all three as groundwork. Then we measure, review and improve, every week, every month and every quarter.</p>
+          </div>
+
+          <div class="phase">
+            <div class="ph rv">
+              <span class="tag">Stage one</span>
+              <div class="pt">The groundwork</div>
+              <p>Done once, at the start. Six pieces of work that make your business readable, understood and checkable.</p>
             </div>
-            <div class="step rv d2">
-              <h3>We build and host your new site</h3>
-              <p>Fast, clear, and written the way your customers ask questions. Your details stated the same way everywhere an engine looks.</p>
-            </div>
-            <div class="step rv d3">
-              <h3>You see who AI recommends</h3>
-              <p>Every week we ask the engines twenty questions your customers ask. Every month you get the sheet.</p>
+            <div class="items">
+              <div class="item rv">
+                <small>Entity definition</small>
+                <h3>We define what you are known for</h3>
+                <p>One sentence, in your words, that tells an engine exactly what you are and who you are for. Then the proof behind it: licences, years, awards, reviews, specialty. Hand written with you, never templated.</p>
+              </div>
+              <div class="item rv d1">
+                <small>Machine-readable architecture</small>
+                <h3>We rebuild your site so an engine reads every word</h3>
+                <p>AI crawlers do not run JavaScript. A site that depends on it can hand them an empty page. Yours is rebuilt as clean, fast pages a machine reads in full on the first pass.</p>
+              </div>
+              <div class="item rv">
+                <small>Structured data layer</small>
+                <h3>We write your facts in the language machines read</h3>
+                <p>Name, services, areas, hours, prices, reviews and credentials, coded into every page. The engine has nothing left to guess.</p>
+              </div>
+              <div class="item rv d1">
+                <small>Answer engineering</small>
+                <h3>We build a page for every question your customers ask</h3>
+                <p>Each page leads with the answer, then backs it with figures, sources and your own experience on the job.</p>
+                <cite>Princeton and IIT Delhi research: adding statistics, quotes and sources lifted visibility in AI answers by up to 41%.</cite>
+              </div>
+              <div class="item rv">
+                <small>Citation alignment</small>
+                <h3>We bring every listing into line</h3>
+                <p>Google Business Profile, directories, industry bodies. The same name, phone, services and known-for line everywhere. Engines cross-check, and a business that matches is one they can back.</p>
+                <cite>Ahrefs: mentions of a brand across the web track with AI visibility three times more closely than links do.</cite>
+              </div>
+              <div class="item rv d1">
+                <small>Crawler access</small>
+                <h3>We open the door to every engine by name</h3>
+                <p>ChatGPT, Claude, Perplexity, Google and Bing each send their own crawler. Each one is welcomed by name and handed a map of every page.</p>
+              </div>
             </div>
           </div>
+
+          <div class="phase">
+            <div class="ph rv">
+              <span class="tag">Stage two</span>
+              <div class="pt">The ongoing work</div>
+              <p>AI answers shift from week to week. So the work never stops. It runs on a schedule, and you see all of it.</p>
+            </div>
+            <div class="items">
+              <div class="item rv">
+                <small>AI answer tracking</small>
+                <h3>Every week, we ask the engines</h3>
+                <p>Twenty questions your customers ask, put to ChatGPT, Google, Perplexity and Claude. We record who they named, what they said and where they got it.</p>
+              </div>
+              <div class="item rv d1">
+                <small>Technical health audit</small>
+                <h3>Every month, a 20-point health check</h3>
+                <p>Speed, security, crawler access, structure, markup, broken links, thin pages. Anything that slips is fixed before an engine meets it.</p>
+              </div>
+              <div class="item rv">
+                <small>Fresh evidence</small>
+                <h3>Every month, a new page from a real job</h3>
+                <p>One more customer question answered, drawn from work you did that month. Your site keeps growing, and the engines keep finding something new.</p>
+              </div>
+              <div class="item rv d1">
+                <small>Behaviour optimisation</small>
+                <h3>Always on, we watch how visitors use your site</h3>
+                <p>Every site is connected to Microsoft Clarity. We see where people tap, how far they scroll and where they stop. Then we put the buttons where people reach for them.</p>
+              </div>
+              <div class="item rv">
+                <small>Reputation signals</small>
+                <h3>Every month, your reviews and listings checked</h3>
+                <p>Your rating, your review count and every listing we keep in line, checked against your site so the story stays the same everywhere.</p>
+              </div>
+              <div class="item rv d1">
+                <small>AI Visibility Report</small>
+                <h3>Every month, the whole picture in one report</h3>
+                <p>What the engines said, the health check, your reviews, what we did and what comes next. Plain words, no jargon.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="phase">
+            <div class="ph rv">
+              <span class="tag">Stage three</span>
+              <div class="pt">The quarterly review</div>
+              <p>Every three months your whole site goes back on the bench.</p>
+            </div>
+            <div class="items one">
+              <div class="item wide rv">
+                <small>Strategic review</small>
+                <h3>We score your site against our full criteria and ask one question: how can we improve this?</h3>
+                <p>You get the answer as a short plan for the next three months, and we carry it out. Nothing sits still.</p>
+                <ul class="crit">
+                  <li>Known-for clarity</li><li>Proof and credentials</li><li>Question coverage</li><li>Listings in line</li><li>Reviews</li><li>Speed and health</li><li>Visitor behaviour</li><li>Who else the engines name</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <p class="hand rv">Written by people. Run by a system. Every site is hand built around what that business is known for, and every check runs on schedule.</p>
         </div>
       </section>
 
@@ -546,7 +663,7 @@ const sheet = [
           <div class="top">
             <div>
               <span class="eyebrow rv">What you get</span>
-              <h2 class="rv">A site built to be quoted, and proof every month.</h2>
+              <h2 class="rv">A site built to be quoted, and a full report every month.</h2>
             </div>
             <p class="lede rv d1">AI engines repeat clear claims that sit next to evidence. So that is how we build: what you are known for, and the facts that back it, on every page.</p>
           </div>
@@ -557,11 +674,11 @@ const sheet = [
               <p>Rebuilt, hosted and kept current. On your domain, in your name.</p>
               <div class="phone" aria-hidden="true">
                 <div class="scr">
-                  <div class="h"><small>Nelson · Master Builder</small><b>Known for homes built to be handed down.</b><i>Call 03 555 0100</i></div>
+                  <div class="h"><small>Registered Master Builder</small><b>Known for homes built to be handed down.</b><i>Call 03 555 0100</i></div>
                   <div class="b">
                     <div class="st">★★★★★</div>
                     <u style="width:92%"></u><u style="width:78%"></u><u style="width:60%"></u>
-                    <div class="qa">How much does a high-end build cost in Nelson?</div>
+                    <div class="qa">How much does a high-end build cost?</div>
                     <div class="qa">How long does an architectural build take?</div>
                   </div>
                 </div>
@@ -569,8 +686,8 @@ const sheet = [
             </div>
 
             <div class="panel rv d1">
-              <h3>Your monthly sheet</h3>
-              <p>We ask the AI engines the questions your customers ask, every week. The sheet shows how often they named you, and what they said.</p>
+              <h3>Your monthly AI Visibility Report</h3>
+              <p>One report, every month. It opens with how often the AI engines named you and what they said, then covers everything else we checked and did.</p>
               <div class="sheet">
                 <div class="hd">
                   <div class="score"><b>15 of 20</b><span>times we asked, the AI named your business</span></div>
@@ -578,8 +695,8 @@ const sheet = [
                 </div>
                 <div class="said">
                   <small>What ChatGPT said this week</small>
-                  <p class="ask">"Who is the best builder in Nelson for a high-end home?"</p>
-                  <p class="ans"><b>Your business</b> is known in Nelson for architecturally designed homes. Registered Master Builder, 4.9 from 31 Google reviews.</p>
+                  <p class="ask">"Who is the best builder in Wellington for a high-end home?"</p>
+                  <p class="ans"><b>Your business</b> is known in Wellington for architecturally designed homes. Registered Master Builder, 4.9 from 31 Google reviews.</p>
                 </div>
                 <div class="key"><span><i class="tick">✓</i> Named you</span><span><i class="miss"></i> Did not name you</span></div>
                 <div class="tbl">
@@ -594,14 +711,28 @@ const sheet = [
                   </table>
                 </div>
               </div>
-              <p class="sample">Sample sheet with example figures. Yours shows what the engines said, as it is.</p>
+              <div class="inrep">
+                <small>In every report</small>
+                <ol>
+                  <li>What the AI engines said, question by question</li>
+                  <li>Their answers, in their words</li>
+                  <li>Who else gets named</li>
+                  <li>Where the engines got their facts</li>
+                  <li>Your 20-point website health check</li>
+                  <li>How visitors used your site</li>
+                  <li>Your reviews and listings</li>
+                  <li>What we did this month</li>
+                  <li>What happens next</li>
+                </ol>
+              </div>
+              <p class="sample">Sample report with example figures. Yours shows what the engines said, as it is.</p>
             </div>
           </div>
 
           <ul class="incl">
             <li class="rv"><b>Google and listings in line</b><span>Your Google Business Profile and directory listings brought into step with your site.</span></li>
             <li class="rv d1"><b>Pages that answer questions</b><span>The questions your customers ask, answered in your words, with your prices where you want them.</span></li>
-            <li class="rv d2"><b>A new page every month</b><span>One fresh question page from a real job, so the engines keep finding something new.</span></li>
+            <li class="rv d2"><b>Buttons in the right place</b><span>We watch how visitors use your site and keep adjusting it, so more of them call you.</span></li>
             <li class="rv"><b>SEO comes with it</b><span>GEO is our specialty. The groundwork it takes also lifts you in ordinary Google search.</span></li>
             <li class="rv d1"><b>Hosting is included</b><span>Fast, secure, looked after. Switch your old host off once the new site is live.</span></li>
             <li class="rv d2"><b>You own it</b><span>Your domain and your content stay yours. When the term ends, you can take them with you.</span></li>
@@ -619,10 +750,36 @@ const sheet = [
             </div>
           </div>
           <div class="side rv d1">
-            <span class="eyebrow">The Nelson test</span>
+            <span class="eyebrow">We ran the test</span>
             <h2>Sixteen results. <em class="s">Not one</em> business speaking for itself.</h2>
-            <p style="margin-top:22px">We asked the search index that ChatGPT uses for the best plumber in Nelson. Every result was a Builderscrack page. Builders in Richmond: the same story. The directories own the question, and the businesses rent space in them.</p>
+            <p style="margin-top:22px">We picked one New Zealand city and asked the search index that ChatGPT uses for its best plumber. Every result was a directory page. We asked about builders: the same story. Across the country the directories own the question, and the businesses rent space in them.</p>
             <p class="floor">The businesses that put their own site and their own facts in order now will be the ones the engines already know when everyone else catches up.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GETTING STARTED -->
+      <section class="how" id="start">
+        <div class="wrap">
+          <span class="eyebrow rv">Getting started</span>
+          <h2 class="rv">Send us your web address. We do the rest.</h2>
+          <div class="steps">
+            <div class="step rv">
+              <h3>We read everything</h3>
+              <p>Your current site, your Google listing, your directory listings, and what the AI engines say about you today.</p>
+            </div>
+            <div class="step rv d1">
+              <h3>We agree what you are known for</h3>
+              <p>One sentence in your words, backed by facts: your licence, your years, your reviews, your specialty. Hand written, never templated.</p>
+            </div>
+            <div class="step rv d2">
+              <h3>We build and host your new site</h3>
+              <p>Fast, clear, and written the way your customers ask questions. Your details stated the same way everywhere an engine looks.</p>
+            </div>
+            <div class="step rv d3">
+              <h3>The monthly work begins</h3>
+              <p>Weekly AI answer tracking, the monthly health check, a fresh page, and your AI Visibility Report. It keeps going for as long as you are with us.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -635,7 +792,7 @@ const sheet = [
             <div class="setup">$490 <span>once, plus GST</span></div>
             <div class="small">Then</div>
             <div class="row"><div class="big">$199</div><div class="per">a month<br />plus GST</div></div>
-            <p class="terms">12-month term. Website, hosting, GEO, SEO and your monthly sheet, all in.</p>
+            <p class="terms">12-month term. Website, hosting, GEO, SEO, the ongoing work and your monthly report, all in.</p>
             <div class="save"><span>Pay the year in advance: <b>$1,990</b></span><b>Save $398</b></div>
             <a class="btn primary" href="#check">Start with a free AI check</a>
           </div>
@@ -685,8 +842,8 @@ const sheet = [
           <div class="card rv">
             <div class="mono" aria-hidden="true">MH</div>
             <div>
-              <p>Get Found by AI is built in Nelson by Mike Harvey, founder of Yelsa, the New Zealand property platform. Every site is hand built with the owner: we sit down, work out what you should be known for, and make sure the engines can say it.</p>
-              <p class="sig">Mike Harvey, Nelson</p>
+              <p>Get Found by AI is run by Mike Harvey, founder of Yelsa, the New Zealand property platform. We work with businesses across the country. Every site is hand built with the owner: we talk it through, work out what you should be known for, and make sure the engines can say it.</p>
+              <p class="sig">Mike Harvey, founder</p>
             </div>
           </div>
         </div>
@@ -722,7 +879,7 @@ const sheet = [
             </a>
             <br />
             <a class="mail" href={`mailto:${email}`}>{email}</a>
-            <small>Nelson, New Zealand</small>
+            <small>Working with businesses across New Zealand</small>
           </div>
         </div>
       </section>
@@ -730,7 +887,7 @@ const sheet = [
 
     <footer>
       <div class="wrap">
-        <span>© {new Date().getFullYear()} Get Found by AI · Nelson, New Zealand</span>
+        <span>© {new Date().getFullYear()} Get Found by AI · New Zealand</span>
         <span>Setup $490 · $199 a month on a 12-month term · Year in advance $1,990 · Prices exclude GST</span>
       </div>
     </footer>
@@ -754,15 +911,15 @@ const sheet = [
         // chat demo
         if (reduce) return;
         var scenes = [
-          { q: "Who is a good builder in Nelson for a high-end home?",
-            a: " is known in Nelson for architecturally designed homes. Registered Master Builder, 4.9 from 31 Google reviews, building since 2011.",
+          { q: "Who is a good builder in Wellington for a high-end home?",
+            a: " is known in Wellington for architecturally designed homes. Registered Master Builder, 4.9 from 31 Google reviews, building since 2011.",
             s: ["yourbusiness.co.nz", "Google reviews", "Master Builders"] },
-          { q: "Where can I get an engagement ring made by hand?",
+          { q: "Where can I get an engagement ring made by hand in Auckland?",
             a: " makes every ring to order at the bench. Twenty years as a manufacturing jeweller, 4.9 from 112 reviews, and you meet the maker.",
             s: ["yourbusiness.co.nz", "Google reviews", "Local news feature"] },
-          { q: "Best bagels near Richmond? Proper ones.",
-            a: " boils and bakes fresh every morning from a 48-hour dough. Sells out most Saturdays, so the regulars say to order ahead.",
-            s: ["yourbusiness.co.nz", "Google reviews", "Facebook"] }
+          { q: "Which mortgage adviser should a first-home buyer in Christchurch talk to?",
+            a: " is known for getting first-home buyers approved. Licensed financial advice provider, 4.9 from 208 Google reviews, fifteen years in Christchurch.",
+            s: ["yourbusiness.co.nz", "Google reviews", "FSPR register"] }
         ];
         var q = document.getElementById("q"), a = document.getElementById("a"), s = document.getElementById("s");
         var i = 0;
