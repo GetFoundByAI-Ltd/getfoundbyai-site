@@ -266,6 +266,10 @@ const sheet = [
       .intent blockquote{margin:0;font:800 clamp(2.2rem,5.4vw,4.2rem)/1.02 var(--display);letter-spacing:-.03em}
       .intent blockquote span{color:var(--muted);display:block}
       .intent blockquote em.s{color:var(--teal-3);font-size:1.12em}
+      .intent figure{margin:0}
+      .intent figcaption{margin-top:26px;font-size:1rem;color:var(--muted);display:flex;align-items:center;gap:12px}
+      .intent figcaption::before{content:"";width:36px;height:2px;background:var(--teal);border-radius:2px;flex:none}
+      .intent figcaption b{color:var(--text);font-weight:700}
       .intent .side p{font-size:1.1rem;color:var(--muted)}
       .intent .side p strong{color:var(--text)}
       .intent .pull{border-left:3px solid var(--teal);padding:4px 0 4px 20px;font:600 1.3rem/1.35 var(--display);letter-spacing:-.01em;color:var(--text);margin-top:28px}
@@ -602,10 +606,14 @@ const sheet = [
       <!-- INTENTION -->
       <section class="intent">
         <div class="wrap cols">
-          <blockquote class="rv">
-            <span>It might not be higher traffic.</span>
-            It is higher <em class="s">intention.</em>
-          </blockquote>
+          <figure class="rv">
+            <span class="eyebrow">Higher intention</span>
+            <blockquote>
+              <span>The person asking has already decided to buy.</span>
+              They are choosing <em class="s">who from.</em>
+            </blockquote>
+            <figcaption><span><b>Mike Harvey</b>, founder, Get Found by AI</span></figcaption>
+          </figure>
           <div class="side rv d1">
             <p>The people asking AI are not browsing. They are researching, taking the time to find who is best to work with before they make contact.</p>
             <p><strong>If your work is not mass-produced, these are your clients.</strong> The craftsman-built home. The hand-made ring. The mortgage advice that saves a family years. You do not need to be in front of the masses. You need to be in front of the people who go looking for the best.</p>
