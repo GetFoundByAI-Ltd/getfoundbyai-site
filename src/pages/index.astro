@@ -181,6 +181,18 @@ const sheet = [
       .convo .term{margin-top:clamp(28px,4vw,44px);border-left:3px solid var(--teal);padding:4px 0 4px 20px;max-width:70ch;color:var(--muted)}
       .convo .term strong{color:var(--text)}
       @media (max-width:900px){.convo .three{grid-template-columns:1fr}}
+      /* the principle: speaking the language */
+      .lang{background:var(--white);border-top:1px solid var(--line)}
+      .lang h2{max-width:19ch;margin-bottom:.5em}
+      .lang .lede{font-size:1.15rem;color:var(--muted);max-width:62ch;margin:0 0 clamp(32px,5vw,56px)}
+      .lang .lede strong{color:var(--text)}
+      .lang .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:fl;border-top:2px solid var(--text)}
+      .lang .fl{padding:24px 22px 8px 0;counter-increment:fl;position:relative;min-width:0}
+      .lang .fl::before{content:"0" counter(fl);display:block;font:600 .78rem/1 var(--body);letter-spacing:.14em;color:var(--teal-3);margin-bottom:14px}
+      .lang .fl h3{font:700 1.5rem/1.1 var(--display);letter-spacing:-.02em;margin:0 0 10px}
+      .lang .fl p{margin:0;color:var(--muted);font-size:1rem}
+      .lang .fl:not(:last-child)::after{content:"\2192";position:absolute;right:18px;top:20px;color:var(--teal-2);font-size:1.2rem}
+      @media (max-width:900px){.lang .flow{grid-template-columns:1fr;border-top:0}.lang .fl{border-top:1px solid var(--line);padding:22px 0}.lang .fl:not(:last-child)::after{content:"\2193";right:4px}}
       .engines{background:var(--ink);border-top:1px solid var(--line-dark);padding:26px 0}
       .engines .wrap{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;justify-content:center}
       .engines small{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
@@ -580,6 +592,21 @@ const sheet = [
             <p>The people asking AI are not browsing. They are researching, taking the time to find who is best to work with before they make contact.</p>
             <p><strong>If your work is not mass produced, these are your clients.</strong> The craftsman-built home. The hand-made ring. The mortgage advice that saves a family years. You do not need to be in front of the masses. You need to be in front of the people who go looking for the best.</p>
             <p class="pull">Positive reviews in ChatGPT are talking directly to your clients.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE PRINCIPLE: SPEAKING THE LANGUAGE -->
+      <section class="lang" id="language">
+        <div class="wrap">
+          <span class="eyebrow rv">The principle</span>
+          <h2 class="rv">We get your website speaking the language chat search speaks.</h2>
+          <p class="lede rv d1"><strong>Chat search is the interpreter of your information.</strong> It stands between you and the person asking. Before it will pass you on, it has to read you, absorb you and rank you. A website it cannot read belongs to a business it cannot mention.</p>
+          <div class="flow">
+            <div class="fl rv"><h3>Read</h3><p>Your pages open to every AI crawler, in clean code they take in at a glance.</p></div>
+            <div class="fl rv d1"><h3>Absorb</h3><p>Who you are, what you do and where, stated as facts in the format the engines are built to consume.</p></div>
+            <div class="fl rv d2"><h3>Rank</h3><p>Reviews, awards and outside mentions lined up, so you are weighed as a business worth naming.</p></div>
+            <div class="fl rv d2"><h3>Pass on</h3><p>When the right question is asked, chat search has everything it needs to include you.</p></div>
           </div>
         </div>
       </section>
