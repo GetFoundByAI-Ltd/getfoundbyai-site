@@ -1,9 +1,23 @@
 ---
-const title = "Get Found by AI | Your website, found on Google and when people ask AI";
-const description = "Get Found by AI builds and hosts websites for Nelson and Tasman businesses so that when a customer asks Google or ChatGPT who to call, you are the answer. $490 to set up, then $199 a month plus GST.";
-const phone = "021 000 0000";
-const phoneHref = "+6421000000";
+const siteUrl = (import.meta.env.SITE || "https://getfoundbyai.co.nz").replace(/\/$/, "");
+const isPreview = /pages\.dev|github\.io/.test(siteUrl);
+const title = "Get Found by AI | When they ask AI, be the answer";
+const description = "Get Found by AI builds and hosts websites for businesses worth finding, so that when a customer asks Google or ChatGPT who to choose, you are the answer. $490 to set up, then $199 a month plus GST.";
 const email = "mike@getfoundbyai.co.nz";
+
+const engines = ["ChatGPT", "Google AI Mode", "Gemini", "Perplexity", "Copilot", "Claude"];
+
+const faqs = [
+  { q: "What is AI search?", a: "AI search is when someone asks a question in ChatGPT, Google AI Mode, Gemini, Perplexity or Copilot and gets one answer instead of a list of links. We build your website so those engines have the facts to name you." },
+  { q: "What is GEO?", a: "GEO stands for Generative Engine Optimisation. SEO gets you onto a list of links. GEO gets you named in the answer. It means shaping your website and everything written about you so that AI engines such as ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot and Claude mention you and cite you." },
+  { q: "Do you do SEO as well?", a: "Yes. GEO is our specialty, and SEO comes with it. Doing GEO properly means a fast site, clear business details, pages that answer real questions, reviews and matching listings, which is the groundwork Google search rewards too. If you have never had SEO, you get it as part of the job. If you are paying for SEO now, this goes further." },
+  { q: "What does it cost?", a: "$490 plus GST to set up, then $199 plus GST a month on a 12-month term, hosting included. Pay the year in advance for $1,990 and save $398." },
+  { q: "Do I keep my domain?", a: "Yes. Your domain stays in your name at your registrar. We point it at the new site. When the term ends you can leave, and you take your site and your domain with you." },
+  { q: "Can I cancel my current hosting?", a: "Yes. Once your new site is live and you have checked it, we tell you in writing that the old host can be switched off." },
+  { q: "What kind of business is this for?", a: "Any business whose work is worth seeking out: builders, makers, jewellers, bakers, salons, clinics, specialists. If your customers research before they choose, this is for you." },
+  { q: "Do you guarantee I will be recommended by ChatGPT?", a: "No, and nobody can. No one controls what an AI engine says, and answers change from day to day. We do the work the evidence says gets businesses named, and we show you every month what the engines said." },
+];
+
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
@@ -14,7 +28,6 @@ const jsonLd = JSON.stringify({
       description,
       url: "https://getfoundbyai.co.nz/",
       email,
-      telephone: phoneHref,
       address: { "@type": "PostalAddress", addressLocality: "Nelson", addressRegion: "Nelson", addressCountry: "NZ" },
       areaServed: [{ "@type": "City", name: "Nelson" }, { "@type": "City", name: "Richmond" }, { "@type": "AdministrativeArea", name: "Tasman" }, { "@type": "Country", name: "New Zealand" }],
       founder: { "@type": "Person", name: "Mike Harvey" },
@@ -29,15 +42,18 @@ const jsonLd = JSON.stringify({
     },
     {
       "@type": "FAQPage",
-      mainEntity: [
-        { "@type": "Question", name: "What is AI search?", acceptedAnswer: { "@type": "Answer", text: "AI search is when someone asks a question in ChatGPT, Google AI Mode, Gemini, Perplexity or Copilot and gets one answer instead of a list of links. Get Found by AI builds your website so those engines have the facts to name you." } },
-        { "@type": "Question", name: "Is SEO included?", acceptedAnswer: { "@type": "Answer", text: "Yes. The work that gets you found in AI answers is the same work that gets you found on Google: a fast site, clear business details, pages that answer real questions, reviews and matching listings. Google says AI Overviews and AI Mode use the same index and ranking systems as classic search." } },
-        { "@type": "Question", name: "What does it cost?", acceptedAnswer: { "@type": "Answer", text: "$490 plus GST to set up, then $199 plus GST a month on a 12-month term, hosting included. Pay the year in advance for $1,990 and save $398." } },
-        { "@type": "Question", name: "Do I keep my domain?", acceptedAnswer: { "@type": "Answer", text: "Yes. Your domain stays in your name at your registrar. We point it at the new site. If you leave, you take your site and your domain with you." } },
-      ],
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
   ],
 });
+
+const sheet = [
+  { q: "Who is the best builder in Nelson for a high-end home?", r: [1, 1, 1, 0] },
+  { q: "Recommend an architectural builder near Richmond", r: [1, 1, 0, 1] },
+  { q: "Which Nelson builders have the best reviews?", r: [1, 0, 1, 1] },
+  { q: "Who builds passive homes in Tasman?", r: [0, 1, 1, 0] },
+  { q: "Is a Master Builder worth it in Nelson?", r: [1, 1, 1, 1] },
+];
 ---
 <!doctype html>
 <html lang="en-NZ">
@@ -47,182 +63,715 @@ const jsonLd = JSON.stringify({
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href="https://getfoundbyai.co.nz/" />
+    {isPreview && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content="https://getfoundbyai.co.nz/" />
     <meta property="og:locale" content="en_NZ" />
+    <meta name="theme-color" content="#04161b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={jsonLd} />
-    <style>
-      :root{--fg:#111;--muted:#5b5b5b;--line:#e6e6e6;--soft:#f6f6f4;--ink:#111;--paper:#fff}
+    <style is:global>
+      :root{
+        --ink:#04161b;--ink-2:#072129;--ink-3:#0c2f38;
+        --teal:#1fd8c9;--teal-2:#0fb5a8;--teal-3:#087f77;--mint:#d9fbf7;--foam:#eefcfa;
+        --paper:#f6fbfa;--white:#fff;--text:#0a1e23;--muted:#56696d;--line:#dcebe9;--line-dark:rgba(255,255,255,.1);
+        --warm:#ffc46b;
+        --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif;
+        --r:20px;
+      }
       *{box-sizing:border-box}
-      body{margin:0;font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--paper)}
-      .wrap{max-width:900px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
-      h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
-      h1{font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800}
-      h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;margin-top:0}
-      h3{font-size:1.15rem;margin-top:0}
-      p{margin:0 0 1em;max-width:66ch}
+      html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+      body{margin:0;font:17px/1.6 var(--body);color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+      img,svg{max-width:100%;display:block}
       a{color:inherit}
-      header{padding:22px 0;border-bottom:1px solid var(--line)}
-      header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-      .brand{font-weight:800;text-decoration:none;font-size:1.15rem}
-      .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px}
-      .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-      .hero{padding:72px 0 56px}
-      .hero .catch{font-size:clamp(1.15rem,2.4vw,1.45rem);color:var(--fg);max-width:60ch;margin:22px 0 10px}
-      .hero .catch strong{font-weight:800}
-      .hero .price{color:var(--muted);font-size:1.05rem}
-      .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-      section{padding:56px 0;border-top:1px solid var(--line)}
-      section.soft{background:var(--soft)}
-      .nums{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:24px 0 8px}
-      .num{border:1px solid var(--line);background:#fff;border-radius:14px;padding:20px;min-width:0}
-      .num b{display:block;font-size:2.4rem;font-weight:800;line-height:1;margin-bottom:8px}
-      .num span{color:var(--muted);font-size:.95rem}
-      .steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px}
-      .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
-      .step i{display:inline-block;font-style:normal;font-weight:800;background:var(--ink);color:#fff;width:30px;height:30px;border-radius:50%;text-align:center;line-height:30px;margin-bottom:10px}
-      table{border-collapse:collapse;width:100%;font-size:1rem;margin:14px 0}
-      th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-      th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-      td.n,th.n{text-align:right;white-space:nowrap}
-      .tbl{overflow-x:auto}
-      .pricebox{border:2px solid var(--ink);border-radius:18px;padding:28px;margin:22px 0;background:#fff}
-      .pricebox .big{font-size:clamp(2rem,5vw,3rem);font-weight:800;line-height:1;margin:6px 0}
-      .pricebox .sub{color:var(--muted)}
-      ul{padding-left:22px;margin:0 0 1em}
-      li{margin:6px 0}
-      .two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-      .muted{color:var(--muted)}
-      .quote{font-size:1.25rem;font-weight:600;border-left:4px solid var(--ink);padding:6px 18px;margin:18px 0;max-width:60ch}
-      footer{padding:36px 0;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
-      .small{font-size:.9rem;color:var(--muted)}
-      @media (max-width:640px){.hero{padding:48px 0 40px}section{padding:44px 0}}
+      h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+      h1{font-size:clamp(2.7rem,7.4vw,5.6rem);font-weight:800}
+      h2{font-size:clamp(2rem,4.8vw,3.5rem);font-weight:800}
+      h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+      p{margin:0 0 1em}
+      em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--teal)}
+      .wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+      .eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-3);display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
+      .eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+      .dark .eyebrow{color:var(--teal)}
+      .lede{font-size:clamp(1.08rem,1.7vw,1.28rem);color:var(--muted);max-width:60ch}
+      .dark .lede{color:rgba(255,255,255,.72)}
+      .btn{display:inline-flex;align-items:center;gap:10px;font:700 1rem/1 var(--body);text-decoration:none;padding:17px 26px;border-radius:999px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;white-space:nowrap}
+      .btn.primary{background:var(--teal);color:var(--ink);box-shadow:0 10px 34px -10px rgba(31,216,201,.7)}
+      .btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(31,216,201,.85)}
+      .btn.ghost{color:#fff;border:1.5px solid rgba(255,255,255,.28)}
+      .btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+      .btn.inkb{background:var(--ink);color:#fff}
+      .btn.inkb:hover{transform:translateY(-2px)}
+      .btn svg{width:18px;height:18px}
+      section{padding:clamp(72px,10vw,132px) 0;position:relative}
+      .dark{background:var(--ink);color:#fff}
+
+      /* nav */
+      .nav{position:sticky;top:0;z-index:50;background:rgba(4,22,27,.82);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line-dark)}
+      .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+      .logo{display:inline-flex;align-items:center;gap:10px;font:800 1.12rem/1 var(--display);letter-spacing:-.02em;color:#fff;text-decoration:none}
+      .logo i{width:26px;height:26px;border-radius:9px;background:var(--teal);display:grid;place-items:center;flex:none}
+      .logo i svg{width:15px;height:15px}
+      .logo b{color:var(--teal);font-weight:800}
+      .nav nav{display:flex;gap:28px;font-size:.93rem;font-weight:500}
+      .nav nav a{text-decoration:none;color:rgba(255,255,255,.74)}
+      .nav nav a:hover{color:#fff}
+      .nav .btn{padding:12px 18px;font-size:.9rem}
+      @media (max-width:860px){.nav nav{display:none}}
+
+      /* hero */
+      .hero{padding:clamp(56px,8vw,104px) 0 clamp(72px,9vw,120px);overflow:hidden;isolation:isolate}
+      .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:780px;height:780px;background:radial-gradient(closest-side,rgba(31,216,201,.34),rgba(31,216,201,0));z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+      .hero::after{content:"";position:absolute;inset:auto auto -40% -15%;width:720px;height:720px;background:radial-gradient(closest-side,rgba(15,181,168,.2),rgba(15,181,168,0));z-index:-1}
+      @keyframes drift{to{transform:translate(-60px,50px) scale(1.08)}}
+      .grid-bg{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 60% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 30%,#000 30%,transparent 80%)}
+      .hero .cols{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center}
+      .hero h1{margin-bottom:26px}
+      .hero h1 em.s{display:block;font-size:1.06em;line-height:.98;padding-bottom:.08em}
+      .hero .catch{font-size:clamp(1.08rem,1.6vw,1.24rem);color:rgba(255,255,255,.76);max-width:54ch;margin-bottom:30px}
+      .hero .catch strong{color:#fff;font-weight:600}
+      .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+      .hero .onebill{margin-top:24px;font-size:.95rem;color:rgba(255,255,255,.6)}
+      .hero .onebill b{color:#fff;font-weight:600}
+      @media (max-width:940px){.hero .cols{grid-template-columns:1fr}}
+
+      /* chat demo */
+      .chat{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:18px;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(31,216,201,.08),0 0 80px -20px rgba(31,216,201,.35);backdrop-filter:blur(8px)}
+      .chat .bar{display:flex;align-items:center;gap:8px;padding:4px 6px 14px;font-size:.8rem;color:rgba(255,255,255,.55)}
+      .chat .bar span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}
+      .chat .bar em{font-style:normal;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+      .chat .bar em::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(31,216,201,.2)}
+      .chat .body{background:var(--ink-2);border-radius:18px;padding:20px;min-height:330px;display:flex;flex-direction:column;gap:14px}
+      .bub{max-width:90%;padding:13px 16px;border-radius:18px;font-size:.98rem;line-height:1.5}
+      .bub.user{align-self:flex-end;background:var(--teal);color:var(--ink);font-weight:600;border-bottom-right-radius:6px;min-height:48px}
+      .bub.ai{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.9);border-bottom-left-radius:6px}
+      .bub.ai .w{opacity:0;transition:opacity .25s ease}
+      .bub.ai .w.on{opacity:1}
+      .bub.ai .biz{color:var(--ink);background:var(--teal);font-weight:700;padding:1px 8px;border-radius:7px;white-space:nowrap}
+      .src{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;opacity:0;transition:opacity .4s ease}
+      .src.on{opacity:1}
+      .src span{font-size:.74rem;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 10px}
+      .src span b{color:var(--teal);font-weight:600}
+      .caret{display:inline-block;width:2px;height:1.05em;background:var(--ink);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite}
+      @keyframes blink{50%{opacity:0}}
+      .dots{display:inline-flex;gap:4px;padding:4px 0}
+      .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);animation:dot 1.1s infinite}
+      .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+      @keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+      .chat .note{font-size:.74rem;color:rgba(255,255,255,.42);padding:12px 6px 2px;text-align:center}
+
+      /* engines strip */
+      .engines{background:var(--ink);border-top:1px solid var(--line-dark);padding:26px 0}
+      .engines .wrap{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;justify-content:center}
+      .engines small{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+      .engines span{font:700 1.02rem/1 var(--display);color:rgba(255,255,255,.82);letter-spacing:-.01em}
+
+      /* then / now */
+      .shift h2{max-width:17ch;margin-bottom:20px}
+      .tn{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch;margin-top:54px}
+      .tn .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;min-width:0}
+      .tn .label{font:700 .74rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;display:block}
+      .tn .then{opacity:.92}
+      .serp .q{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:.92rem;color:var(--muted);margin-bottom:18px}
+      .serp .res{padding:9px 0;border-bottom:1px dashed var(--line)}
+      .serp .res:last-child{border:0}
+      .serp .res i{display:block;height:9px;border-radius:5px;background:#c9d6f4;width:62%;margin-bottom:7px}
+      .serp .res u{display:block;height:6px;border-radius:4px;background:#e6edec;width:90%;margin-bottom:5px}
+      .serp .res u+u{width:70%}
+      .tn .arrow{display:grid;place-items:center;color:var(--teal-2)}
+      .tn .arrow svg{width:40px;height:40px}
+      .tn .now{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 30px 70px -30px rgba(4,22,27,.6)}
+      .tn .now .label{color:var(--teal)}
+      .tn .now .q{background:var(--teal);color:var(--ink);font-weight:600;border-radius:16px 16px 5px 16px;padding:11px 15px;font-size:.95rem;margin:0 0 14px auto;width:fit-content;max-width:92%}
+      .tn .now .a{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px 16px 16px 5px;padding:14px 16px;font-size:.96rem;color:rgba(255,255,255,.88)}
+      .tn .now .a b{background:var(--teal);color:var(--ink);padding:1px 8px;border-radius:7px}
+      .tn .cap{margin-top:18px;font-size:.95rem;color:var(--muted)}
+      .tn .now .cap{color:rgba(255,255,255,.62)}
+      @media (max-width:860px){.tn{grid-template-columns:1fr}.tn .arrow{transform:rotate(90deg)}}
+      .geo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+      .geo>div{border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;background:#fff;min-width:0}
+      .geo>div.on{background:var(--mint);border-color:var(--teal)}
+      .geo small{font:700 .72rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+      .geo .on small{color:var(--teal-3)}
+      .geo b{display:block;font:800 1.35rem/1.15 var(--display);letter-spacing:-.02em;margin:10px 0 6px}
+      .geo p{margin:0;color:var(--muted);font-size:.98rem}
+      .geo .both{grid-column:1/-1;font:600 1.12rem/1.4 var(--display);color:var(--text);letter-spacing:-.01em;padding:6px 2px 0;max-width:70ch}
+      @media (max-width:640px){.geo{grid-template-columns:1fr}}
+
+      /* stats */
+      .stats{background:linear-gradient(135deg,var(--ink) 0%,#06303a 55%,#0a4a4c 100%);color:#fff;overflow:hidden}
+      .stats::before{content:"";position:absolute;right:-160px;top:-160px;width:560px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,216,201,.28),transparent)}
+      .stats .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);position:relative}
+      .stat b{display:block;font:800 clamp(3.6rem,9vw,7rem)/.9 var(--display);letter-spacing:-.05em;color:var(--teal);margin-bottom:18px}
+      .stat b small{font-size:.42em;letter-spacing:-.02em;color:rgba(255,255,255,.9);font-weight:700;margin-left:6px}
+      .stat p{font-size:1.06rem;color:rgba(255,255,255,.82);max-width:30ch;margin-bottom:10px}
+      .stat cite{font-style:normal;font-size:.8rem;color:rgba(255,255,255,.45)}
+      @media (max-width:820px){.stats .g{grid-template-columns:1fr}}
+
+      /* intention */
+      .intent .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,88px);align-items:center}
+      .intent blockquote{margin:0;font:800 clamp(2.2rem,5.4vw,4.2rem)/1.02 var(--display);letter-spacing:-.03em}
+      .intent blockquote span{color:var(--muted);display:block}
+      .intent blockquote em.s{color:var(--teal-2);font-size:1.08em}
+      .intent .side p{font-size:1.1rem;color:var(--muted)}
+      .intent .side p strong{color:var(--text)}
+      .intent .pull{border-left:3px solid var(--teal);padding:4px 0 4px 20px;font:600 1.3rem/1.35 var(--display);letter-spacing:-.01em;color:var(--text);margin-top:28px}
+      @media (max-width:900px){.intent .cols{grid-template-columns:1fr}}
+
+      /* how */
+      .how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+      .how h2{max-width:16ch}
+      .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:58px;counter-reset:s}
+      .step{position:relative;padding-top:30px;border-top:2px solid var(--line);counter-increment:s}
+      .step::before{content:"0" counter(s);position:absolute;top:-17px;left:0;font:800 .86rem/1 var(--display);background:var(--ink);color:var(--teal);padding:9px 12px;border-radius:999px;letter-spacing:.04em}
+      .step h3{margin-bottom:10px}
+      .step p{color:var(--muted);font-size:.98rem;margin:0}
+      @media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+      @media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+      /* what you get */
+      .get .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:54px}
+      .get .panels{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:24px}
+      .panel{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px);min-width:0;overflow:hidden;position:relative;display:flex;flex-direction:column}
+      .panel.tealp{background:linear-gradient(160deg,var(--mint),#fff 70%)}
+      .panel h3{font-size:1.5rem;margin-bottom:8px}
+      .panel>p{color:var(--muted);margin-bottom:26px}
+      .phone{width:min(270px,100%);margin:auto auto calc(-1 * clamp(22px,3vw,34px));background:var(--ink);border-radius:36px 36px 0 0;padding:12px 12px 0;box-shadow:0 30px 60px -24px rgba(4,22,27,.55)}
+      .phone .scr{background:#fff;border-radius:26px 26px 0 0;overflow:hidden;height:360px}
+      .phone .h{background:var(--ink-3);color:#fff;padding:22px 16px 20px}
+      .phone .h small{display:block;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+      .phone .h b{display:block;font:800 1.08rem/1.12 var(--display);letter-spacing:-.02em;margin-bottom:10px}
+      .phone .h i{display:inline-block;font-style:normal;font-size:.62rem;font-weight:700;background:var(--teal);color:var(--ink);padding:6px 10px;border-radius:999px}
+      .phone .b{padding:14px 16px}
+      .phone .b u{display:block;height:7px;border-radius:4px;background:#e4eeed;margin-bottom:7px;text-decoration:none}
+      .phone .b .st{color:var(--warm);font-size:.72rem;letter-spacing:2px;margin:10px 0 6px}
+      .phone .b .qa{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:.62rem;font-weight:600;margin-top:8px;color:var(--text)}
+      .sheet{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+      .sheet .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:var(--ink);color:#fff;flex-wrap:wrap}
+      .sheet .hd b{font:800 1.6rem/1 var(--display);color:var(--teal);letter-spacing:-.03em}
+      .sheet .hd span{font-size:.82rem;color:rgba(255,255,255,.7)}
+      .sheet .hd em{font-style:normal;font-size:.74rem;font-weight:700;background:rgba(31,216,201,.16);color:var(--teal);padding:6px 10px;border-radius:999px}
+      .sheet .tbl{overflow-x:auto}
+      .sheet table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:470px}
+      .sheet th,.sheet td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:center}
+      .sheet th{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+      .sheet td:first-child,.sheet th:first-child{text-align:left;padding-left:18px}
+      .sheet tr:last-child td{border-bottom:0}
+      .tick{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:var(--ink);font-weight:800;font-size:.8rem}
+      .miss{display:inline-block;width:14px;height:2px;background:#cbd8d6;border-radius:2px;vertical-align:middle}
+      .sample{font-size:.74rem;color:var(--muted);margin-top:12px}
+      .incl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;padding:0;list-style:none}
+      .incl li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;font-size:.98rem;min-width:0}
+      .incl li b{display:block;font:700 1.04rem/1.25 var(--display);margin-bottom:6px}
+      .incl li span{color:var(--muted);font-size:.93rem}
+      .incl li::before{content:"";display:block;width:28px;height:28px;border-radius:9px;background:var(--mint);margin-bottom:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23087f77' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");background-size:16px;background-repeat:no-repeat;background-position:center}
+      @media (max-width:900px){.get .top,.get .panels{grid-template-columns:1fr}.incl{grid-template-columns:1fr 1fr}}
+      @media (max-width:560px){.incl{grid-template-columns:1fr}}
+
+      /* nelson */
+      .nelson{overflow:hidden}
+      .nelson .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+      .nelson h2 em.s{display:inline}
+      .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+      .tile{aspect-ratio:1.25;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:.62rem;color:rgba(255,255,255,.5);line-height:1.2;min-width:0}
+      .tile b{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.34);font-weight:700}
+      .you{grid-column:1/-1;margin-top:8px;border:2px dashed var(--teal);border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:rgba(31,216,201,.07)}
+      .you b{font:700 1.08rem/1.2 var(--display);color:#fff}
+      .you span{font-size:.8rem;font-weight:700;color:var(--ink);background:var(--teal);padding:7px 12px;border-radius:999px}
+      .nelson .side p{color:rgba(255,255,255,.74);font-size:1.08rem}
+      .nelson .side .floor{color:#fff;font:600 1.3rem/1.35 var(--display);letter-spacing:-.01em;border-left:3px solid var(--teal);padding-left:20px;margin:26px 0 0}
+      @media (max-width:900px){.nelson .cols{grid-template-columns:1fr}}
+
+      /* price */
+      .price .cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+      .pcard{background:var(--ink);color:#fff;border-radius:32px;padding:clamp(28px,4vw,46px);position:relative;overflow:hidden;box-shadow:0 40px 90px -40px rgba(4,22,27,.75)}
+      .pcard::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,216,201,.4),transparent)}
+      .pcard>*{position:relative}
+      .pcard .row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+      .pcard .small{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:700}
+      .pcard .setup{font:800 2.2rem/1 var(--display);letter-spacing:-.03em;margin:8px 0 26px}
+      .pcard .setup span{font:500 .98rem/1 var(--body);color:rgba(255,255,255,.6);letter-spacing:0;margin-left:8px}
+      .pcard .big{font:800 clamp(4.6rem,11vw,7.4rem)/.86 var(--display);letter-spacing:-.06em;color:var(--teal)}
+      .pcard .per{font:600 1.1rem/1.3 var(--body);color:rgba(255,255,255,.8)}
+      .pcard .terms{margin:22px 0 26px;color:rgba(255,255,255,.7);font-size:.98rem}
+      .pcard .save{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(31,216,201,.12);border:1px solid rgba(31,216,201,.3);border-radius:16px;padding:14px 16px;margin-bottom:26px;font-size:.96rem}
+      .pcard .save b{color:var(--teal)}
+      .pcard .btn{width:100%;justify-content:center}
+      .replaces h3{font-size:1.5rem;margin-bottom:6px}
+      .replaces>p{color:var(--muted);margin-bottom:22px}
+      .bill{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+      .bill span{font-weight:600;text-decoration:line-through;text-decoration-color:rgba(10,30,35,.35);text-decoration-thickness:2px}
+      .bill b{font:700 1.05rem/1 var(--display);color:var(--muted);white-space:nowrap}
+      .bill.one{border:0;margin-top:8px;background:var(--mint);border-radius:16px;padding:18px 20px}
+      .bill.one span{text-decoration:none;font:700 1.12rem/1.2 var(--display)}
+      .bill.one b{color:var(--teal-3);font-size:1.3rem}
+      .fine{font-size:.82rem;color:var(--muted);margin-top:14px}
+      @media (max-width:900px){.price .cols{grid-template-columns:1fr}}
+
+      /* promise */
+      .promise{background:#fff;border-top:1px solid var(--line)}
+      .promise .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+      .pbox{border-radius:26px;padding:clamp(24px,3.4vw,38px);min-width:0}
+      .pbox.yes{background:var(--mint)}
+      .pbox.no{background:var(--paper);border:1px solid var(--line)}
+      .pbox h3{font-size:1.45rem;margin-bottom:16px}
+      .pbox ul{margin:0;padding:0;list-style:none}
+      .pbox li{padding:11px 0 11px 34px;border-bottom:1px solid rgba(8,127,119,.14);position:relative}
+      .pbox li:last-child{border:0}
+      .pbox li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;border-radius:50%;background:var(--teal-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+      .pbox.no p{color:var(--muted);font-size:1.04rem;margin:0}
+      @media (max-width:820px){.promise .cols{grid-template-columns:1fr}}
+
+      /* founder */
+      .founder .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:32px;padding:clamp(26px,4vw,52px)}
+      .mono{width:clamp(84px,12vw,132px);aspect-ratio:1;border-radius:28px;background:var(--ink);color:var(--teal);display:grid;place-items:center;font:800 clamp(2rem,5vw,3.4rem)/1 var(--display);letter-spacing:-.04em}
+      .founder p{font-size:1.14rem;color:var(--muted);max-width:62ch}
+      .founder p.sig{font:700 1rem/1.3 var(--display);color:var(--text);margin:0}
+      @media (max-width:640px){.founder .card{grid-template-columns:1fr}}
+
+      /* faq */
+      .faq .cols{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+      .faq details{border-bottom:1px solid var(--line);padding:6px 0}
+      .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font:700 1.14rem/1.3 var(--display);padding:18px 0;letter-spacing:-.01em}
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--teal-3);display:grid;place-items:center;font:600 1.2rem/1 var(--body);transition:transform .2s ease}
+      .faq details[open] summary::after{transform:rotate(45deg)}
+      .faq details p{color:var(--muted);padding:0 48px 18px 0;margin:0}
+      @media (max-width:860px){.faq .cols{grid-template-columns:1fr}}
+
+      /* final */
+      .final{text-align:center;overflow:hidden;isolation:isolate}
+      .final::before{content:"";position:absolute;left:50%;bottom:-420px;transform:translateX(-50%);width:1100px;height:760px;background:radial-gradient(closest-side,rgba(31,216,201,.4),transparent);z-index:-1}
+      .final h2{font-size:clamp(2.4rem,6.4vw,4.8rem);max-width:15ch;margin:0 auto 22px}
+      .final .lede{margin:0 auto 34px}
+      .final .mail{display:inline-block;margin-top:26px;font:700 clamp(1.1rem,2.6vw,1.5rem)/1.2 var(--display);color:#fff;text-decoration:none;border-bottom:2px solid var(--teal);padding-bottom:4px}
+      .final small{display:block;margin-top:18px;color:rgba(255,255,255,.5);font-size:.86rem}
+
+      footer{background:var(--ink);color:rgba(255,255,255,.5);border-top:1px solid var(--line-dark);padding:34px 0;font-size:.86rem}
+      footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+      footer a{color:rgba(255,255,255,.75)}
+
+      /* reveal */
+      .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+      .rv.in{opacity:1;transform:none}
+      .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+      .no-js .rv{opacity:1;transform:none}
+      @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero::before{animation:none}html{scroll-behavior:auto}}
     </style>
   </head>
-  <body>
-    <header>
+  <body class="no-js">
+    <header class="nav">
       <div class="wrap">
-        <a class="brand" href="/">Get Found by AI</a>
-        <nav style="display:flex;gap:16px;flex-wrap:wrap;font-size:.95rem">
-          <a href="#how">How it works</a><a href="#price">Price</a><a href="#nelson">Nelson</a><a href="#contact">Contact</a>
+        <a class="logo" href="#top" aria-label="Get Found by AI">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="#04161b" stroke-width="3.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></i>
+          <span>Get Found <b>by AI</b></span>
+        </a>
+        <nav aria-label="Main">
+          <a href="#shift">What changed</a>
+          <a href="#how">How it works</a>
+          <a href="#get">What you get</a>
+          <a href="#price">Price</a>
+          <a href="#faq">Questions</a>
         </nav>
+        <a class="btn primary" href="#check">Free AI check</a>
       </div>
     </header>
 
-    <main>
-      <section class="hero" style="border-top:0">
-        <div class="wrap">
-          <h1>Your website, found on Google and when people ask AI.</h1>
-          <p class="catch">Your SEO was built for a world where people typed three words and clicked a blue link. Now they ask a question and get one answer. <strong>We build your site so you are that answer, on Google and in AI.</strong></p>
-          <p class="price">One site, one bill. $490 to set up, then $199 a month plus GST, hosting included.</p>
-          <div class="cta">
-            <a class="btn" href="#contact">Talk to Mike</a>
-            <a class="btn ghost" href="#how">How it works</a>
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero dark">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="wrap cols">
+          <div>
+            <span class="eyebrow">GEO specialists · AI search for businesses worth finding</span>
+            <h1>When they ask AI, <em class="s">be the answer.</em></h1>
+            <p class="catch">Your SEO was built for a world where people typed three words and clicked a blue link. Now they ask a question and get one answer. <strong>We build your site so you are that answer, on Google and in AI.</strong></p>
+            <div class="cta">
+              <a class="btn primary" href="#check">See what AI says about you
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn ghost" href="#how">How it works</a>
+            </div>
+            <p class="onebill"><b>One site, one bill.</b> $490 to set up, then $199 a month plus GST. Hosting included, and SEO comes with it.</p>
+          </div>
+
+          <div class="chat" aria-label="Illustration of an AI answer naming a business">
+            <div class="bar"><span></span><span></span><span></span><em>AI assistant</em></div>
+            <div class="body">
+              <div class="bub user" id="q">Who is a good builder in Nelson for a high-end home?</div>
+              <div class="bub ai" id="a"><span class="biz">Your business</span> is known in Nelson for architecturally designed homes. Registered Master Builder, 4.9 from 31 Google reviews, building since 2011.</div>
+              <div class="src on" id="s"><span><b>yourbusiness.co.nz</b></span><span>Google reviews</span><span>Master Builders</span></div>
+            </div>
+            <p class="note">Illustration. No one can promise what an AI engine will say.</p>
           </div>
         </div>
       </section>
 
-      <section class="soft">
+      <div class="engines">
         <div class="wrap">
-          <h2>What changed</h2>
-          <p>People used to Google a plumber and ring the first one. Now they ask the question and the engine picks for them. Being picked is the new being found, and it works like a referral: the engine recommends the businesses it knows the most about.</p>
-          <p>The people asking are not browsing. They are researching, taking the time to find who is best to work with before they make contact. If you sell premium work, the craftsman-built home, the hand-made piece, the thing that is not mass produced, these are your clients. You do not need to be in front of the masses. You need to be in front of the people who go looking for the best, and they are the ones asking AI.</p>
-          <p class="quote">It might not be higher traffic. It is higher intention. Positive reviews in ChatGPT are talking directly to your clients.</p>
-          <div class="nums">
-            <div class="num"><b>45%</b><span>of consumers used an AI tool for a local business recommendation this year, up from 6% the year before. BrightLocal, 2026.</span></div>
-            <div class="num"><b>68%</b><span>of Google searches now end without a click on any website. SparkToro, June 2026.</span></div>
-            <div class="num"><b>0 of 16</b><span>results for "best plumber in Nelson" were a plumber's own website. All sixteen were directory listings. Our test, December 2026.</span></div>
+          <small>Where your customers ask</small>
+          {engines.map((e) => <span>{e}</span>)}
+        </div>
+      </div>
+
+      <!-- THEN / NOW -->
+      <section class="shift" id="shift">
+        <div class="wrap">
+          <span class="eyebrow rv">What changed</span>
+          <h2 class="rv">Search stopped being a list. It became a recommendation.</h2>
+          <p class="lede rv d1">People used to search, scan ten links and pick one. Now they ask, and the engine picks for them. Being picked works like a referral: the engine recommends the businesses it knows the most about.</p>
+
+          <div class="tn">
+            <div class="card then rv">
+              <span class="label">Then</span>
+              <div class="serp" aria-hidden="true">
+                <div class="q">builder nelson</div>
+                <div class="res"><i></i><u></u><u></u></div>
+                <div class="res"><i style="width:48%"></i><u></u><u></u></div>
+                <div class="res"><i style="width:70%"></i><u></u><u></u></div>
+                <div class="res"><i style="width:55%"></i><u></u><u></u></div>
+              </div>
+              <p class="cap">Three words, ten blue links, and a fight for the top spot.</p>
+            </div>
+            <div class="arrow rv d1" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+            </div>
+            <div class="card now rv d2">
+              <span class="label">Now</span>
+              <div class="q">We want a builder in Nelson who does proper craftsmanship. Who should we talk to?</div>
+              <div class="a"><b>One business</b> gets named, with the reasons why. The rest are not in the conversation.</div>
+              <p class="cap">A full question, one answer, and a customer who already trusts it.</p>
+            </div>
           </div>
-          <p class="small">Sources on request. Google still carries most searches, and the same work gets you found in both places. Only 18% of people will contact an AI-recommended business without checking it first, so your site and your reviews still close the sale.</p>
+
+          <div class="geo rv">
+            <div>
+              <small>SEO</small>
+              <b>Search Engine Optimisation</b>
+              <p>Gets you onto a list of links. Built for the blue-link years.</p>
+            </div>
+            <div class="on">
+              <small>GEO · our specialty</small>
+              <b>Generative Engine Optimisation</b>
+              <p>Gets you named in the answer. Built for how people ask now.</p>
+            </div>
+            <p class="both">We specialise in GEO. The SEO comes with it: the groundwork that gets you named by AI also lifts you in ordinary Google search.</p>
+          </div>
         </div>
       </section>
 
-      <section id="how">
+      <!-- STATS -->
+      <section class="stats">
+        <div class="wrap g">
+          <div class="stat rv">
+            <b>45<small>%</small></b>
+            <p>of consumers used an AI tool for a local business recommendation this year. The year before it was 6%.</p>
+            <cite>BrightLocal, 2026</cite>
+          </div>
+          <div class="stat rv d1">
+            <b>68<small>%</small></b>
+            <p>of Google searches now end without a click on any website. The answer is on the page.</p>
+            <cite>SparkToro, June 2026</cite>
+          </div>
+          <div class="stat rv d2">
+            <b>0<small>of 16</small></b>
+            <p>results for "best plumber in Nelson" were a plumber's own website. Every one was a directory.</p>
+            <cite>Our test, December 2026</cite>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTENTION -->
+      <section class="intent">
+        <div class="wrap cols">
+          <blockquote class="rv">
+            <span>It might not be higher traffic.</span>
+            It is higher <em class="s">intention.</em>
+          </blockquote>
+          <div class="side rv d1">
+            <p>The people asking AI are not browsing. They are researching, taking the time to find who is best to work with before they make contact.</p>
+            <p><strong>If your work is not mass produced, these are your clients.</strong> The craftsman-built home. The hand-made ring. The bagel worth crossing town for. You do not need to be in front of the masses. You need to be in front of the people who go looking for the best.</p>
+            <p class="pull">Positive reviews in ChatGPT are talking directly to your clients.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW -->
+      <section class="how" id="how">
         <div class="wrap">
-          <h2>How it works</h2>
+          <span class="eyebrow rv">How it works</span>
+          <h2 class="rv">Send us your web address. We do the rest.</h2>
           <div class="steps">
-            <div class="step"><i>1</i><h3>We read your current site</h3><p>Send us your web address. We read every page, your Google listing and your directory listings, and note what AI engines say about you today.</p></div>
-            <div class="step"><i>2</i><h3>We agree what you are known for</h3><p>One sentence, in your words, backed by facts: your licence, your years, your reviews, your specialty. That sentence is what we build the site around.</p></div>
-            <div class="step"><i>3</i><h3>We build and host the new site</h3><p>Fast, clear, and written the way customers ask questions. Your business details are stated the same way everywhere an engine looks.</p></div>
-            <div class="step"><i>4</i><h3>You see who AI recommends, every month</h3><p>We ask the engines twenty questions your customers ask, every week, and send you a one-page sheet of who got named.</p></div>
+            <div class="step rv">
+              <h3>We read everything</h3>
+              <p>Your current site, your Google listing, your directory listings, and what the AI engines say about you today.</p>
+            </div>
+            <div class="step rv d1">
+              <h3>We agree what you are known for</h3>
+              <p>One sentence in your words, backed by facts: your licence, your years, your reviews, your specialty. Hand written, never templated.</p>
+            </div>
+            <div class="step rv d2">
+              <h3>We build and host your new site</h3>
+              <p>Fast, clear, and written the way your customers ask questions. Your details stated the same way everywhere an engine looks.</p>
+            </div>
+            <div class="step rv d3">
+              <h3>You see who AI recommends</h3>
+              <p>Every week we ask the engines twenty questions your customers ask. Every month you get the sheet.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="soft" id="price">
+      <!-- WHAT YOU GET -->
+      <section class="get" id="get">
         <div class="wrap">
-          <h2>The price</h2>
-          <div class="pricebox">
-            <div class="sub">To set up</div>
-            <div class="big">$490</div>
-            <div class="sub">then</div>
-            <div class="big">$199 <span style="font-size:1.1rem;font-weight:600">a month</span></div>
-            <div class="sub">plus GST, 12-month term, hosting included. Pay the year in advance for $1,990 and save $398.</div>
+          <div class="top">
+            <div>
+              <span class="eyebrow rv">What you get</span>
+              <h2 class="rv">A site built to be quoted, and proof every month.</h2>
+            </div>
+            <p class="lede rv d1">AI engines repeat clear claims that sit next to evidence. So that is how we build: what you are known for, and the facts that back it, on every page.</p>
           </div>
-          <h3>What is included</h3>
-          <ul>
-            <li>Your website rebuilt and hosted, on your own domain, which stays in your name.</li>
-            <li>Your Google Business Profile and your directory listings brought into line with the site.</li>
-            <li>Pages that answer the questions your customers ask, with your prices where you want them shown.</li>
-            <li>One new question page every month, from a real job.</li>
-            <li>The monthly sheet: who AI recommends when someone asks, and how that changed.</li>
-            <li>SEO is included. It is the same work.</li>
+
+          <div class="panels">
+            <div class="panel tealp rv">
+              <h3>Your new website</h3>
+              <p>Rebuilt, hosted and kept current. On your domain, in your name.</p>
+              <div class="phone" aria-hidden="true">
+                <div class="scr">
+                  <div class="h"><small>Nelson · Master Builder</small><b>Known for homes built to be handed down.</b><i>Call 03 555 0100</i></div>
+                  <div class="b">
+                    <div class="st">★★★★★</div>
+                    <u style="width:92%"></u><u style="width:78%"></u><u style="width:60%"></u>
+                    <div class="qa">How much does a high-end build cost in Nelson?</div>
+                    <div class="qa">How long does an architectural build take?</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel rv d1">
+              <h3>Your monthly sheet</h3>
+              <p>The same questions, asked of the same engines, every week. You see who got named.</p>
+              <div class="sheet">
+                <div class="hd">
+                  <div><b>15 of 20</b> <span>answers named you</span></div>
+                  <em>up from 4 at the start</em>
+                </div>
+                <div class="tbl">
+                  <table>
+                    <tr><th>What was asked</th><th>ChatGPT</th><th>Google</th><th>Perplexity</th><th>Claude</th></tr>
+                    {sheet.map((row) => (
+                      <tr>
+                        <td>{row.q}</td>
+                        {row.r.map((v) => <td>{v ? <span class="tick">✓</span> : <span class="miss"></span>}</td>)}
+                      </tr>
+                    ))}
+                  </table>
+                </div>
+              </div>
+              <p class="sample">Sample sheet with example figures. Yours shows what the engines said, as it is.</p>
+            </div>
+          </div>
+
+          <ul class="incl">
+            <li class="rv"><b>Google and listings in line</b><span>Your Google Business Profile and directory listings brought into step with your site.</span></li>
+            <li class="rv d1"><b>Pages that answer questions</b><span>The questions your customers ask, answered in your words, with your prices where you want them.</span></li>
+            <li class="rv d2"><b>A new page every month</b><span>One fresh question page from a real job, so the engines keep finding something new.</span></li>
+            <li class="rv"><b>SEO comes with it</b><span>GEO is our specialty. The groundwork it takes also lifts you in ordinary Google search.</span></li>
+            <li class="rv d1"><b>Hosting is included</b><span>Fast, secure, looked after. Switch your old host off once the new site is live.</span></li>
+            <li class="rv d2"><b>You own it</b><span>Your domain and your content stay yours. When the term ends, you can take them with you.</span></li>
           </ul>
-          <h3>What it replaces</h3>
-          <div class="tbl"><table>
-            <tr><th>Bill you have today</th><th class="n">Typical, a month</th></tr>
-            <tr><td>Website hosting</td><td class="n">$25 to $100</td></tr>
-            <tr><td>Website maintenance, updates, "the website guy"</td><td class="n">$0 to $200</td></tr>
-            <tr><td>SEO retainer, if you have one</td><td class="n">$500 to $1,500</td></tr>
-          </table></div>
-          <p class="small">Prices from published New Zealand agency and host pricing, December 2026.</p>
         </div>
       </section>
 
-      <section id="nelson">
-        <div class="wrap">
-          <h2>Built in Nelson, for Nelson first</h2>
-          <p>We asked the search index that ChatGPT uses for "best plumber in Nelson New Zealand". Every one of the sixteen results was a Builderscrack page. Not one plumber's own website appeared. The same was true for builders in Richmond. The directories own the question, and the tradies rent space in them.</p>
-          <p class="quote">The businesses that get their site and their facts in order now will be the ones the engines already know when everyone else catches up.</p>
-          <p>Get Found by AI is run by Mike Harvey, who built Yelsa, the New Zealand property platform, and spent two years learning what AI engines read and repeat. We start in Nelson, Richmond and Tasman, with businesses whose work speaks for itself: builders, makers, specialists, the premium end of any trade or craft.</p>
-        </div>
-      </section>
-
-      <section class="soft">
-        <div class="wrap two">
-          <div>
-            <h3>What we promise</h3>
-            <ul>
-              <li>A new site live within a week of receiving your details.</li>
-              <li>Your business facts stated the same way on your site, Google and your listings.</li>
-              <li>A written record every month of what the engines said.</li>
-              <li>You own your domain and your content. Leave any time after the term, and take them with you.</li>
-            </ul>
+      <!-- NELSON -->
+      <section class="nelson dark" id="nelson">
+        <div class="wrap cols">
+          <div class="rv">
+            <div class="tiles" aria-hidden="true">
+              {Array.from({ length: 16 }).map((_, i) => <div class="tile"><b>Result {i + 1}</b>Directory listing</div>)}
+              <div class="you"><b>A plumber's own website</b><span>Not on the page</span></div>
+            </div>
           </div>
-          <div>
-            <h3>What nobody can promise</h3>
-            <p>No one controls what ChatGPT, Google or any AI engine says, and answers change from one day to the next. We do not promise a position, a mention or a number of calls. We do the work that the evidence says gets businesses named, and we show you the results as they are.</p>
+          <div class="side rv d1">
+            <span class="eyebrow">The Nelson test</span>
+            <h2>Sixteen results. <em class="s">Not one</em> business speaking for itself.</h2>
+            <p style="margin-top:22px">We asked the search index that ChatGPT uses for the best plumber in Nelson. Every result was a Builderscrack page. Builders in Richmond: the same story. The directories own the question, and the businesses rent space in them.</p>
+            <p class="floor">The businesses that put their own site and their own facts in order now will be the ones the engines already know when everyone else catches up.</p>
           </div>
         </div>
       </section>
 
-      <section id="contact">
+      <!-- PRICE -->
+      <section class="price" id="price">
+        <div class="wrap cols">
+          <div class="pcard rv">
+            <div class="small">To set up</div>
+            <div class="setup">$490 <span>once, plus GST</span></div>
+            <div class="small">Then</div>
+            <div class="row"><div class="big">$199</div><div class="per">a month<br />plus GST</div></div>
+            <p class="terms">12-month term. Website, hosting, GEO, SEO and your monthly sheet, all in.</p>
+            <div class="save"><span>Pay the year in advance: <b>$1,990</b></span><b>Save $398</b></div>
+            <a class="btn primary" href="#check">Start with a free AI check</a>
+          </div>
+          <div class="replaces rv d1">
+            <span class="eyebrow">One site, one bill</span>
+            <h2 style="margin-bottom:22px">It replaces three bills you already pay.</h2>
+            <div class="bill"><span>Website hosting</span><b>$25 to $100</b></div>
+            <div class="bill"><span>Maintenance and "the website guy"</span><b>up to $200</b></div>
+            <div class="bill"><span>An SEO retainer</span><b>$500 to $1,500</b></div>
+            <div class="bill one"><span>Get Found by AI, everything included</span><b>$199</b></div>
+            <p class="fine">Monthly figures from published New Zealand host and agency pricing, December 2026. All prices exclude GST.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROMISE -->
+      <section class="promise">
         <div class="wrap">
-          <h2>Talk to Mike</h2>
-          <p>Send your web address and we will tell you what the engines say about you today, free, within two working days.</p>
-          <p style="font-size:1.25rem"><a href={`mailto:${email}`}>{email}</a><br /><a href={`tel:${phoneHref}`}>{phone}</a></p>
-          <p class="small">Nelson, New Zealand.</p>
+          <span class="eyebrow rv">Straight talk</span>
+          <h2 class="rv" style="max-width:18ch">What we promise, and what nobody can.</h2>
+          <div class="cols">
+            <div class="pbox yes rv">
+              <h3>What we promise</h3>
+              <ul>
+                <li>A new site live within a week of receiving your details.</li>
+                <li>Your business facts stated the same way on your site, on Google and on your listings.</li>
+                <li>A written record every month of what the engines said.</li>
+                <li>Your domain and your content stay yours.</li>
+              </ul>
+            </div>
+            <div class="pbox no rv d1">
+              <h3>What nobody can promise</h3>
+              <p>No one controls what ChatGPT, Google or any AI engine says, and answers change from one day to the next. We do not promise a position, a mention or a number of calls. We do the work the evidence says gets businesses named, and we show you the results as they are.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOUNDER -->
+      <section class="founder">
+        <div class="wrap">
+          <div class="card rv">
+            <div class="mono" aria-hidden="true">MH</div>
+            <div>
+              <p>Get Found by AI is built in Nelson by Mike Harvey, founder of Yelsa, the New Zealand property platform. Every site is hand built with the owner: we sit down, work out what you should be known for, and make sure the engines can say it.</p>
+              <p class="sig">Mike Harvey, Nelson</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq" id="faq" style="padding-top:0">
+        <div class="wrap cols">
+          <div>
+            <span class="eyebrow rv">Questions</span>
+            <h2 class="rv">Asked and answered.</h2>
+          </div>
+          <div class="rv d1">
+            {faqs.map((f, i) => (
+              <details open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL -->
+      <section class="final dark" id="check">
+        <div class="wrap">
+          <span class="eyebrow rv" style="justify-content:center">Free, in two working days</span>
+          <h2 class="rv">Find out what AI says about <em class="s">you.</em></h2>
+          <p class="lede rv d1">Send us your web address. We ask the engines the questions your customers ask, and send you what they said. No charge, no obligation.</p>
+          <div class="rv d2">
+            <a class="btn primary" href={`mailto:${email}?subject=Free%20AI%20check&body=My%20web%20address%3A%20`}>Email my web address
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <br />
+            <a class="mail" href={`mailto:${email}`}>{email}</a>
+            <small>Nelson, New Zealand</small>
+          </div>
         </div>
       </section>
     </main>
 
     <footer>
       <div class="wrap">
-        Get Found by AI · Nelson, New Zealand · <a href={`mailto:${email}`}>{email}</a><br />
-        <span class="small">Prices exclude GST. Setup $490. $199 a month on a 12-month term. Year in advance $1,990.</span>
+        <span>© {new Date().getFullYear()} Get Found by AI · Nelson, New Zealand</span>
+        <span>Setup $490 · $199 a month on a 12-month term · Year in advance $1,990 · Prices exclude GST</span>
       </div>
     </footer>
+
+    <script is:inline>
+      (function () {
+        document.body.classList.remove("no-js");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // reveal on scroll
+        var els = document.querySelectorAll(".rv");
+        if (reduce || !("IntersectionObserver" in window)) {
+          els.forEach(function (e) { e.classList.add("in"); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+          }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+          els.forEach(function (e) { io.observe(e); });
+        }
+
+        // chat demo
+        if (reduce) return;
+        var scenes = [
+          { q: "Who is a good builder in Nelson for a high-end home?",
+            a: " is known in Nelson for architecturally designed homes. Registered Master Builder, 4.9 from 31 Google reviews, building since 2011.",
+            s: ["yourbusiness.co.nz", "Google reviews", "Master Builders"] },
+          { q: "Where can I get an engagement ring made by hand?",
+            a: " makes every ring to order at the bench. Twenty years as a manufacturing jeweller, 4.9 from 112 reviews, and you meet the maker.",
+            s: ["yourbusiness.co.nz", "Google reviews", "Local news feature"] },
+          { q: "Best bagels near Richmond? Proper ones.",
+            a: " boils and bakes fresh every morning from a 48-hour dough. Sells out most Saturdays, so the regulars say to order ahead.",
+            s: ["yourbusiness.co.nz", "Google reviews", "Facebook"] }
+        ];
+        var q = document.getElementById("q"), a = document.getElementById("a"), s = document.getElementById("s");
+        var i = 0;
+        function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+        async function type(el, text) {
+          el.textContent = "";
+          var caret = document.createElement("span"); caret.className = "caret";
+          for (var c = 0; c < text.length; c++) {
+            el.textContent = text.slice(0, c + 1); el.appendChild(caret);
+            await wait(24 + Math.random() * 30);
+          }
+          await wait(350); el.textContent = text;
+        }
+        async function play(sc) {
+          a.style.visibility = "hidden"; s.classList.remove("on");
+          await type(q, sc.q);
+          a.style.visibility = "visible";
+          a.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+          await wait(1100);
+          var html = '<span class="biz w">Your business</span>';
+          sc.a.split(" ").forEach(function (w) { if (w) html += ' <span class="w">' + w + "</span>"; });
+          a.innerHTML = html;
+          var ws = a.querySelectorAll(".w");
+          for (var k = 0; k < ws.length; k++) { ws[k].classList.add("on"); await wait(k === 0 ? 420 : 55); }
+          s.innerHTML = sc.s.map(function (x, n) { return "<span>" + (n === 0 ? "<b>" + x + "</b>" : x) + "</span>"; }).join("");
+          await wait(250); s.classList.add("on");
+          await wait(4600);
+        }
+        (async function loop() {
+          await wait(2600);
+          while (true) { i = (i + 1) % scenes.length; await play(scenes[i]); }
+        })();
+      })();
+    </script>
   </body>
 </html>
