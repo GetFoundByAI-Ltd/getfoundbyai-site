@@ -421,7 +421,9 @@ const sheet = [
       .founder .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:32px;padding:clamp(26px,4vw,52px)}
       .mono{width:clamp(84px,12vw,132px);aspect-ratio:1;border-radius:28px;background:var(--ink);color:var(--teal);display:grid;place-items:center;font:800 clamp(2rem,5vw,3.4rem)/1 var(--display);letter-spacing:-.04em}
       .founder p{font-size:1.14rem;color:var(--muted);max-width:62ch}
-      .founder p.sig{font:700 1rem/1.3 var(--display);color:var(--text);margin:0}
+      .founder p.say{color:var(--text);font-size:1.2rem;line-height:1.55}
+      .founder p.sig{font:700 1rem/1.3 var(--display);color:var(--text);margin:18px 0 0}
+      .founder p.sig span{display:block;font:400 .95rem/1.4 var(--body);color:var(--muted);margin-top:4px}
       @media (max-width:640px){.founder .card{grid-template-columns:1fr}}
 
       /* faq */
@@ -960,8 +962,9 @@ const sheet = [
           <div class="card rv">
             <div class="mono" aria-hidden="true">MH</div>
             <div>
-              <p>Get Found by AI is run by Mike Harvey, founder of Yelsa, the New Zealand property platform. We work with businesses across the country. Every site starts with one conversation. We work out what you should be known for and make sure the engines can say it. You get on with what you do best.</p>
-              <p class="sig">Mike Harvey, founder</p>
+              <p class="say">"When I was building Yelsa, I knew a new idea had to be part of the conversation, and the conversation that mattered was the one AI was having with our customers. I went looking for someone to get us in there. I kissed a lot of frogs, and none of them turned into princes."</p>
+              <p class="say">"So I learned to do it myself. Get Found by AI is everything I learned, put to work for your business."</p>
+              <p class="sig">Mike Harvey <span>founder of Get Found by AI and of Yelsa, the New Zealand property platform</span></p>
             </div>
           </div>
         </div>
