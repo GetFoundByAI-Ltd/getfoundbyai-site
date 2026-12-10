@@ -193,6 +193,23 @@ const sheet = [
       .lang .fl p{margin:0;color:var(--muted);font-size:1rem}
       .lang .fl:not(:last-child)::after{content:"\2192";position:absolute;right:18px;top:20px;color:var(--teal-2);font-size:1.2rem}
       @media (max-width:900px){.lang .flow{grid-template-columns:1fr;border-top:0}.lang .fl{border-top:1px solid var(--line);padding:22px 0}.lang .fl:not(:last-child)::after{content:"\2193";right:4px}}
+      /* hosting and security */
+      .host{background:var(--paper);border-top:1px solid var(--line)}
+      .host .cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,80px);align-items:start}
+      .host h2{max-width:17ch;margin-bottom:.5em}
+      .host .lede{font-size:1.15rem;color:var(--muted);max-width:52ch}
+      .host ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+      .host li{padding-left:30px;position:relative;color:var(--text)}
+      .host li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:2.5px solid var(--teal-2);border-bottom:2.5px solid var(--teal-2);transform:rotate(-45deg)}
+      .host li span{color:var(--muted)}
+      .host .case{background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(26px,3.4vw,40px)}
+      .host .case small{font:600 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+      .host .case .n{font:800 clamp(3rem,6vw,4.6rem)/1 var(--display);letter-spacing:-.03em;color:var(--teal);margin:18px 0 6px}
+      .host .case p{color:rgba(255,255,255,.78);margin:0 0 14px}
+      .host .case p strong{color:#fff}
+      .host .case .src{font-size:.82rem;color:rgba(255,255,255,.5);margin:0}
+      .host .case .src a{color:rgba(255,255,255,.7)}
+      @media (max-width:900px){.host .cols{grid-template-columns:1fr}}
       .engines{background:var(--ink);border-top:1px solid var(--line-dark);padding:26px 0}
       .engines .wrap{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;justify-content:center}
       .engines small{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
@@ -806,6 +823,30 @@ const sheet = [
             <li class="rv d1"><b>Hosting is included</b><span>Fast, secure, looked after. Switch your old host off once the new site is live.</span></li>
             <li class="rv d2"><b>You own it</b><span>Your domain and your content stay yours. When the term ends, you can take them with you.</span></li>
           </ul>
+        </div>
+      </section>
+
+      <!-- HOSTING AND SECURITY -->
+      <section class="host" id="hosting">
+        <div class="wrap cols">
+          <div>
+            <span class="eyebrow rv">Hosting included</span>
+            <h2 class="rv">Nothing on your site for an attacker to log in to.</h2>
+            <p class="lede rv d1">We host every site we build, on Cloudflare, one of the largest and most trusted networks in the world. And we build it a different way: your site is finished pages of clean code, with no control panel, no plugins and no database behind it.</p>
+            <ul class="rv d1">
+              <li><strong>No control panel, no WordPress, no plugins.</strong> <span>Nothing to patch and nothing left out of date.</span></li>
+              <li><strong>No database and no admin login on your site.</strong> <span>There is no password to guess and no back door to find.</span></li>
+              <li><strong>Secure connection and attack protection built in.</strong> <span>Served from a data centre near whoever is asking.</span></li>
+              <li><strong>Every version kept.</strong> <span>Your whole site sits in a private vault, so any earlier version can be restored.</span></li>
+            </ul>
+          </div>
+          <div class="case rv d1">
+            <small>April 2026</small>
+            <div class="n">40,000+</div>
+            <p><strong>servers were taken over in a matter of days</strong> through a flaw in cPanel, the control panel behind millions of ordinary websites. Sites were defaced, and some were locked for ransom.</p>
+            <p><strong>The sites we build were never exposed to it.</strong> They do not run on cPanel, or on anything like it.</p>
+            <p class="src">Source: <a href="https://www.securityweek.com/over-40000-servers-compromised-in-ongoing-cpanel-exploitation/" rel="noopener">SecurityWeek</a>, on Shadowserver counts, May 2026.</p>
+          </div>
         </div>
       </section>
 
