@@ -8,9 +8,9 @@ const email = "mike@getfoundbyai.co.nz";
 const engines = ["ChatGPT", "Google AI Mode", "Gemini", "Perplexity", "Copilot", "Claude"];
 
 const faqs = [
-  { q: "What is AI search?", a: "AI search is when someone asks a question in ChatGPT, Google AI Mode, Gemini, Perplexity or Copilot and gets one answer instead of a list of links. We build your website so those engines have the facts to name you." },
+  { q: "What is chat search, or AI search?", a: "Chat search is when someone asks a question in ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot or Claude and gets an answer instead of a list of links. The trade calls it AI search. We build your website so those engines have the facts to name you." },
   { q: "What is GEO?", a: "GEO stands for Generative Engine Optimisation. SEO gets you onto a list of links. GEO gets you named in the answer. It means shaping your website and everything written about you so that AI engines such as ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot and Claude mention you and cite you." },
-  { q: "Do you do SEO as well?", a: "Yes. GEO is our specialty, and SEO comes with it. Doing GEO properly means a fast site, clear business details, pages that answer real questions, reviews and matching listings, which is the groundwork Google search rewards too. If you have never had SEO, you get it as part of the job. If you are paying for SEO now, this goes further." },
+  { q: "Do you do SEO as well?", a: "Yes. GEO is our specialty, and SEO comes with it. Doing GEO properly means a fast site, clear business details, pages that answer real questions, reviews and matching listings, which is the groundwork Google search rewards too. If you have never had SEO, you get it as part of the job. If you are paying for SEO now, this covers that groundwork and adds the AI work." },
   { q: "What does it cost?", a: "$490 plus GST to set up, then $199 plus GST a month on a 12-month term, hosting included. Pay the year in advance for $1,990 and save $398." },
   { q: "Do I keep my domain?", a: "Yes. Your domain stays in your name at your registrar. We point it at the new site. When the term ends you can leave, and you take your site and your domain with you." },
   { q: "Can I cancel my current hosting?", a: "Yes. Once your new site is live and you have checked it, we tell you in writing that the old host can be switched off." },
@@ -31,7 +31,7 @@ const jsonLd = JSON.stringify({
       address: { "@type": "PostalAddress", addressCountry: "NZ" },
       areaServed: [{ "@type": "Country", name: "New Zealand" }],
       founder: { "@type": "Person", name: "Mike Harvey" },
-      knowsAbout: ["AI search", "Generative Engine Optimisation", "Local SEO", "Website hosting", "Google Business Profile"],
+      knowsAbout: ["Chat search", "AI search", "Generative Engine Optimisation", "Local SEO", "Website hosting", "Google Business Profile"],
       makesOffer: {
         "@type": "Offer",
         name: "Website, hosting and AI search visibility",
@@ -67,6 +67,10 @@ const sheet = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content="https://getfoundbyai.co.nz/" />
+    <meta property="og:image" content="https://getfoundbyai.co.nz/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="en_NZ" />
     <meta name="theme-color" content="#04161b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -288,7 +292,7 @@ const sheet = [
       .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
       .items.one{grid-template-columns:1fr}
       .item{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:20px;padding:24px;min-width:0}
-      .item small{display:block;font:700 .68rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+      .item small{display:block;font:700 .75rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
       .item h3{margin-bottom:10px}
       .item p{color:rgba(255,255,255,.72);font-size:.96rem;margin:0}
       .item cite{display:block;font-style:normal;font-size:.84rem;color:rgba(255,255,255,.86);margin-top:14px;padding:10px 12px;border-left:2px solid var(--teal);background:rgba(31,216,201,.08);border-radius:0 10px 10px 0}
@@ -300,7 +304,7 @@ const sheet = [
       @media (max-width:900px){.method .mtop,.phase{grid-template-columns:1fr}.phase .ph{position:static}}
       @media (max-width:600px){.items{grid-template-columns:1fr}}
       .inrep{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--foam)}
-      .inrep small{font:700 .68rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-3)}
+      .inrep small{font:700 .75rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-3)}
       .inrep ol{margin:12px 0 0;padding-left:20px;columns:2;column-gap:28px;font-size:.9rem;font-weight:600}
       .inrep li{margin-bottom:7px;break-inside:avoid}
       @media (max-width:560px){.inrep ol{columns:1}}
@@ -328,7 +332,7 @@ const sheet = [
       .sheet .score span{font-size:.95rem;color:#fff;font-weight:600}
       .sheet .hd em{font-style:normal;font-size:.8rem;font-weight:700;background:rgba(31,216,201,.16);color:var(--teal);padding:8px 12px;border-radius:999px}
       .sheet .said{padding:18px 20px;background:var(--foam);border-bottom:1px solid var(--line)}
-      .sheet .said small{font:700 .68rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-3)}
+      .sheet .said small{font:700 .75rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-3)}
       .sheet .said .ask{margin:10px 0 6px;font-weight:600;font-size:.95rem;color:var(--text)}
       .sheet .said .ans{margin:0;font-size:.95rem;color:var(--muted)}
       .sheet .said .ans b{background:var(--teal);color:var(--ink);padding:1px 8px;border-radius:7px}
@@ -338,7 +342,7 @@ const sheet = [
       .sheet .tbl{overflow-x:auto}
       .sheet table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:470px}
       .sheet th,.sheet td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:center}
-      .sheet th{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+      .sheet th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
       .sheet td:first-child,.sheet th:first-child{text-align:left;padding-left:18px}
       .sheet tr:last-child td{border-bottom:0}
       .tick{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:var(--ink);font-weight:800;font-size:.8rem}
@@ -431,7 +435,7 @@ const sheet = [
       .final::before{content:"";position:absolute;left:50%;bottom:-420px;transform:translateX(-50%);width:1100px;height:760px;background:radial-gradient(closest-side,rgba(31,216,201,.4),transparent);z-index:-1}
       .final h2{font-size:clamp(2.4rem,6.4vw,4.8rem);max-width:15ch;margin:0 auto 22px}
       .final .lede{margin:0 auto 34px}
-      .final .mail{display:inline-block;margin-top:26px;font:700 clamp(1.1rem,2.6vw,1.5rem)/1.2 var(--display);color:#fff;text-decoration:none;border-bottom:2px solid var(--teal);padding-bottom:4px}
+      .final .mail{display:inline-block;margin-top:26px;font:700 clamp(1.1rem,2.6vw,1.5rem)/1.2 var(--display);color:#fff;text-decoration:none;border-bottom:2px solid var(--teal);padding:10px 0 6px}
       .final small{display:block;margin-top:18px;color:rgba(255,255,255,.5);font-size:.86rem}
 
       footer{background:var(--ink);color:rgba(255,255,255,.5);border-top:1px solid var(--line-dark);padding:34px 0;font-size:.86rem}
@@ -470,7 +474,7 @@ const sheet = [
         <div class="grid-bg" aria-hidden="true"></div>
         <div class="wrap cols">
           <div>
-            <span class="eyebrow">Chat search specialists · also called AI search or GEO</span>
+            <span class="eyebrow">Chat search specialists · the trade calls it AI search or GEO</span>
             <h1>Be part of <em class="s">the conversation.</em></h1>
             <p class="catch">Your SEO was built for a world where people typed three words and clicked a blue link. Now they ask a question and get one answer. <strong>We build your site so you are that answer, on Google and in AI.</strong></p>
             <div class="cta">
@@ -506,7 +510,7 @@ const sheet = [
         <div class="wrap">
           <span class="eyebrow rv">Chat search</span>
           <h2 class="rv">Let chat search include you in the conversation.</h2>
-          <p class="lede rv d1">People have stopped searching and started asking. They ask in full sentences, and the answer names a few businesses. Those businesses are in the conversation. Everyone else is not mentioned.</p>
+          <p class="lede rv d1">People are asking where they used to search. They ask in full sentences, and the answer names a few businesses. Those businesses are in the conversation. Everyone else is not mentioned.</p>
           <div class="three">
             <div class="ask rv">
               <small>When they ask for</small>
@@ -527,7 +531,7 @@ const sheet = [
               <p>Local makers are asked for by town and by craft. We tell the engines where you are, what you make and who made it.</p>
             </div>
           </div>
-          <p class="term rv"><strong>What is chat search?</strong> Chat search is asking ChatGPT, Gemini, Claude, Perplexity or Google's AI a question in your own words and getting an answer in return. The trade calls it AI search, or GEO, generative engine optimisation. We call it chat search, because that is what it is.</p>
+          <p class="term rv"><strong>What is chat search?</strong> Chat search is asking ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot or Claude a question in your own words and getting an answer in return. The trade calls it AI search, or GEO, Generative Engine Optimisation. We call it chat search, because that is what it is.</p>
         </div>
       </section>
 
@@ -556,7 +560,7 @@ const sheet = [
             <div class="card now rv d2">
               <span class="label">Now</span>
               <div class="q">We want a builder who does proper craftsmanship. Who should we talk to?</div>
-              <div class="a"><b>One business</b> gets named, with the reasons why. The rest are not in the conversation.</div>
+              <div class="a"><b>A few businesses</b> get named, with the reasons why. The rest are not in the conversation.</div>
               <p class="cap">A full question, one answer, and a customer who already trusts it.</p>
             </div>
           </div>
@@ -572,7 +576,7 @@ const sheet = [
               <b>Generative Engine Optimisation</b>
               <p>Gets you named in the answer. Built for how people ask now.</p>
             </div>
-            <p class="both">We specialise in GEO. The SEO comes with it: the groundwork that gets you named by AI also lifts you in ordinary Google search.</p>
+            <p class="both">We specialise in GEO. The SEO comes with it: the same groundwork is what ordinary Google search rewards too.</p>
           </div>
         </div>
       </section>
@@ -582,12 +586,12 @@ const sheet = [
         <div class="wrap g">
           <div class="stat rv">
             <b>45<small>%</small></b>
-            <p>of consumers used an AI tool for a local business recommendation this year. The year before it was 6%.</p>
+            <p>of US consumers surveyed had used an AI tool for a local business recommendation. A year earlier it was 6%.</p>
             <cite>BrightLocal, 2026</cite>
           </div>
           <div class="stat rv d1">
             <b>68<small>%</small></b>
-            <p>of Google searches now end without a click on any website. The answer is on the page.</p>
+            <p>of Google searches in the US now end without a click on any website. The answer is on the page.</p>
             <cite>SparkToro, June 2026</cite>
           </div>
           <div class="stat rv d2">
@@ -607,7 +611,7 @@ const sheet = [
           </blockquote>
           <div class="side rv d1">
             <p>The people asking AI are not browsing. They are researching, taking the time to find who is best to work with before they make contact.</p>
-            <p><strong>If your work is not mass produced, these are your clients.</strong> The craftsman-built home. The hand-made ring. The mortgage advice that saves a family years. You do not need to be in front of the masses. You need to be in front of the people who go looking for the best.</p>
+            <p><strong>If your work is not mass-produced, these are your clients.</strong> The craftsman-built home. The hand-made ring. The mortgage advice that saves a family years. You do not need to be in front of the masses. You need to be in front of the people who go looking for the best.</p>
             <p class="pull">Positive reviews in ChatGPT are talking directly to your clients.</p>
           </div>
         </div>
@@ -654,7 +658,7 @@ const sheet = [
               <div class="item rv d1">
                 <small>Machine-readable architecture</small>
                 <h3>We rebuild your site so an engine reads every word</h3>
-                <p>AI crawlers do not run JavaScript. A site that depends on it can hand them an empty page. Yours is rebuilt as clean, fast pages a machine reads in full on the first pass.</p>
+                <p>Most AI crawlers do not run JavaScript. A site that depends on it can hand them an empty page. Yours is rebuilt as clean, fast pages a machine reads in full on the first pass.</p>
               </div>
               <div class="item rv">
                 <small>Structured data layer</small>
@@ -665,7 +669,7 @@ const sheet = [
                 <small>Answer engineering</small>
                 <h3>We build a page for every question your customers ask</h3>
                 <p>Each page leads with the answer, then backs it with figures, sources and your own experience on the job.</p>
-                <cite>Princeton and IIT Delhi research: adding statistics, quotes and sources lifted visibility in AI answers by up to 41%.</cite>
+                <cite>Princeton and IIT Delhi research: adding statistics, quotes and sources lifted visibility in AI answers by up to 40%.</cite>
               </div>
               <div class="item rv">
                 <small>Citation alignment</small>
@@ -760,7 +764,7 @@ const sheet = [
               <p>Rebuilt, hosted and kept current. On your domain, in your name.</p>
               <div class="phone" aria-hidden="true">
                 <div class="scr">
-                  <div class="h"><small>Registered Master Builder</small><b>Known for homes built to be handed down.</b><i>Call 03 555 0100</i></div>
+                  <div class="h"><small>Registered Master Builder</small><b>Known for homes built to be handed down.</b><i>Call 04 555 0100</i></div>
                   <div class="b">
                     <div class="st">★★★★★</div>
                     <u style="width:92%"></u><u style="width:78%"></u><u style="width:60%"></u>
@@ -776,8 +780,8 @@ const sheet = [
               <p>One report, every month. It opens with how often the AI engines named you and what they said, then covers everything else we checked and did.</p>
               <div class="sheet">
                 <div class="hd">
-                  <div class="score"><b>15 of 20</b><span>times we asked, the AI named your business</span></div>
-                  <em>Up from 4 of 20 when we started</em>
+                  <div class="score"><b>15 of 20</b><span>answers named your business</span></div>
+                  <em>Sample report · up from 4 of 20 at the start</em>
                 </div>
                 <div class="said">
                   <small>What ChatGPT said this week</small>
@@ -818,8 +822,8 @@ const sheet = [
           <ul class="incl">
             <li class="rv"><b>Google and listings in line</b><span>Your Google Business Profile and directory listings brought into step with your site.</span></li>
             <li class="rv d1"><b>Pages that answer questions</b><span>The questions your customers ask, answered in your words, with your prices where you want them.</span></li>
-            <li class="rv d2"><b>Buttons in the right place</b><span>We watch how visitors use your site and keep adjusting it, so more of them call you.</span></li>
-            <li class="rv"><b>SEO comes with it</b><span>GEO is our specialty. The groundwork it takes also lifts you in ordinary Google search.</span></li>
+            <li class="rv d2"><b>Buttons in the right place</b><span>We watch how visitors use your site and keep adjusting it, so calling you is the easy next step.</span></li>
+            <li class="rv"><b>SEO comes with it</b><span>GEO is our specialty. The groundwork it takes is what ordinary Google search rewards too.</span></li>
             <li class="rv d1"><b>Hosting is included</b><span>Fast, secure, looked after. Switch your old host off once the new site is live.</span></li>
             <li class="rv d2"><b>You own it</b><span>Your domain and your content stay yours. When the term ends, you can take them with you.</span></li>
           </ul>
@@ -835,7 +839,7 @@ const sheet = [
             <p class="lede rv d1">We host every site we build, on Cloudflare, one of the largest networks in the world. And we build it a different way: your site is finished pages of clean code, with no control panel, no plugins and no database behind it.</p>
             <ul class="rv d1">
               <li><strong>No control panel, no WordPress, no plugins.</strong> <span>Nothing to patch and nothing left out of date.</span></li>
-              <li><strong>No database and no admin login on your site.</strong> <span>There is no password to guess and no back door to find.</span></li>
+              <li><strong>No database and no admin login on your site.</strong> <span>There is no login page on your site for anyone to attack.</span></li>
               <li><strong>Secure connection and attack protection built in.</strong> <span>Served from a data centre near whoever is asking.</span></li>
               <li><strong>Every version kept.</strong> <span>Your whole site sits in a private vault, so any earlier version can be restored.</span></li>
             </ul>
@@ -844,7 +848,7 @@ const sheet = [
             <small>The 2026 cPanel attack</small>
             <div class="n">40,000+</div>
             <p><strong>servers were taken over</strong> through a flaw in cPanel, the control panel behind millions of ordinary websites. Sites were defaced, and some were locked for ransom.</p>
-            <p><strong>The sites we build were never exposed to it.</strong> They do not run on cPanel, or on anything like it.</p>
+            <p><strong>A site built our way has no cPanel to attack.</strong> Our sites do not run on cPanel, or on anything like it.</p>
             <p class="cite">Source: <a href="https://www.securityweek.com/over-40000-servers-compromised-in-ongoing-cpanel-exploitation/" rel="noopener">SecurityWeek</a>, on Shadowserver counts, May 2026.</p>
           </div>
         </div>
@@ -862,7 +866,7 @@ const sheet = [
           <div class="side rv d1">
             <span class="eyebrow">We ran the test</span>
             <h2>Sixteen results. <em class="s">Not one</em> business speaking for itself.</h2>
-            <p style="margin-top:22px">We picked one New Zealand city and asked the search index that ChatGPT uses for its best plumber. Every result was a directory page. We asked about builders: the same story. Across the country the directories own the question, and the businesses rent space in them.</p>
+            <p style="margin-top:22px">We picked one New Zealand city and searched for its best plumber in the search index ChatGPT draws on. Every result was a directory page. We asked about builders: the same story. In our test the directories owned the question, and the businesses rented space in them.</p>
             <p class="floor">The businesses that put their own site and their own facts in order now will be the ones the engines already know when everyone else catches up.</p>
           </div>
         </div>
@@ -914,11 +918,11 @@ const sheet = [
             <div class="bill"><span>Hosting</span><b>$25 to $100 a month</b></div>
             <div class="bill"><span>Updates and maintenance</span><b>up to $200 a month</b></div>
             <div class="bill"><span>SEO</span><b>$500 to $1,500 a month</b></div>
-            <div class="bill"><span>GEO, the AI search work</span><b>$249 to $600 a month</b></div>
+            <div class="bill"><span>GEO, the chat search work</span><b>$249 to $600 a month</b></div>
             <div class="bill"><span>Monthly AI tracking and report</span><b>$50 to $600 a month</b></div>
             <div class="bill sum"><span>Bought separately</span><b>$824 to $3,000 a month</b></div>
             <div class="bill one"><span>Get Found by AI, everything included</span><b>$199 a month</b></div>
-            <p class="fine">Paying for none of it today? Then for $199 you get all of it. Figures from published New Zealand host and agency pricing, December 2026. The build is $490 with us. All prices exclude GST.</p>
+            <p class="fine">Paying for none of it today? Then $199 a month, after the $490 setup, gets you all of it. Figures from published New Zealand host and agency pricing, December 2026. The build is $490 with us. All prices exclude GST.</p>
           </div>
         </div>
       </section>
@@ -1029,7 +1033,7 @@ const sheet = [
             s: ["yourbusiness.co.nz", "Google reviews", "Local news feature"] },
           { q: "Which mortgage adviser should a first-home buyer in Christchurch talk to?",
             a: " is known for getting first-home buyers approved. Licensed financial advice provider, 4.9 from 208 Google reviews, fifteen years in Christchurch.",
-            s: ["yourbusiness.co.nz", "Google reviews", "FSPR register"] }
+            s: ["yourbusiness.co.nz", "Google reviews", "FSPR"] }
         ];
         var q = document.getElementById("q"), a = document.getElementById("a"), s = document.getElementById("s");
         var i = 0;
